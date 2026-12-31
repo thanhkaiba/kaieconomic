@@ -1,9 +1,10 @@
 # KaiEconomic
 
-Ứng dụng web học kiến thức **kinh tế, dòng tiền, quản lý tiền và đầu tư** cho người không chuyên.
+Ứng dụng điện thoại để học kiến thức **kinh tế, dòng tiền, quản lý tiền và đầu tư** cho người không chuyên.
 Mỗi bài học có một hình minh hoạ động, ví dụ bằng tiền Việt, câu hỏi kiểm tra và nguồn sách để đọc thêm.
 
-Toàn bộ chạy trên trình duyệt, không cần máy chủ, không cần đăng nhập. Tiến độ học lưu ngay trên máy của người dùng.
+App được làm dưới dạng PWA (ứng dụng web cài được): cài lên màn hình chính của Android hoặc iPhone, chạy toàn màn hình
+và dùng được khi không có mạng. Không cần máy chủ, không cần đăng nhập. Tiến độ học lưu ngay trên máy của người dùng.
 
 ## Có gì trong app
 
@@ -12,7 +13,18 @@ Toàn bộ chạy trên trình duyệt, không cần máy chủ, không cần đ
 - **8 công cụ tính**: lãi kép, ngân sách 50/30/20, quỹ khẩn cấp, lạm phát, khoản vay (trả góp đều, gốc đều, lãi phẳng), mục tiêu tiết kiệm, tự do tài chính, kiểm tra sức khoẻ tài chính.
 - **Ôn tập** ngẫu nhiên, **từ điển** 50 thuật ngữ, điểm kinh nghiệm và chuỗi ngày học.
 - **Trang nguồn tham khảo**: sách, nghiên cứu gốc, văn bản và số liệu chính thức. Mỗi bài cũng ghi nguồn ở cuối bài.
-- Giao diện sáng và tối, dùng tốt trên điện thoại.
+- Giao diện thiết kế cho điện thoại: thanh điều hướng ở đáy, vùng chạm lớn, tránh tai thỏ và thanh cử chỉ, có rung nhẹ khi trả lời
+  câu hỏi, giao diện sáng và tối. Trên máy tính, app hiện thành một cột ở giữa màn hình.
+- Cài được lên màn hình chính và chạy ngoại tuyến sau lần mở đầu tiên.
+
+## Cài lên điện thoại
+
+App cần được đặt trên một địa chỉ HTTPS (xem phần "Chạy thử" để tạo bản phát hành). Sau khi mở địa chỉ đó trên điện thoại:
+
+- **Android (Chrome)**: bấm nút "Cài ứng dụng" ở trang chủ, hoặc mở menu trình duyệt rồi chọn "Cài đặt ứng dụng".
+- **iPhone (Safari)**: bấm nút Chia sẻ rồi chọn "Thêm vào Màn hình chính".
+
+Từ lần mở thứ hai, app chạy được cả khi không có mạng. Khi có bản mới, app tự cập nhật ở lần mở kế tiếp có mạng.
 
 ## Chạy thử
 
@@ -44,8 +56,14 @@ src/
   lib/
     finance.ts    Công thức tài chính (có kiểm thử trong finance.test.ts)
     store.ts      Lưu tiến độ vào localStorage
+    pwa.ts        Cài app, trạng thái mạng, đăng ký service worker
+  sw.template.js  Khuôn mẫu service worker; vite.config.ts điền danh sách tệp lúc build
   components/     Biểu đồ, câu hỏi, thành phần giao diện
   pages/          Các trang
+public/
+  manifest.webmanifest   Khai báo app (tên, biểu tượng, màu, lối tắt)
+  icons/                 Biểu tượng app
+  photos/                Ảnh tư liệu
 ```
 
 ## Thêm nội dung

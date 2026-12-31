@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { HashRouter, Link, NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import { BookOpen, Calculator, GraduationCap, House, Library, Moon, RotateCcw, Sun, TrendingUp } from 'lucide-react'
+import { BookOpen, Calculator, GraduationCap, House, Library, Moon, RotateCcw, Sun, TrendingUp, WifiOff } from 'lucide-react'
+import { useInstall } from './lib/pwa'
 import { setTheme, useAppState } from './lib/store'
 import { LessonPage } from './pages/LessonPage'
 import { Glossary, Home, Learn, Review, SourcesPage, ToolPage, Tools } from './pages/pages'
@@ -27,6 +28,8 @@ function useTheme() {
   const dark = theme === 'auto' ? systemDark : theme === 'dark'
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+    // Thanh trạng thái của điện thoại ăn theo màu nền của app.
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#101211' : '#f5f2ea')
   }, [dark])
   return { dark, toggle: () => setTheme(dark ? 'light' : 'dark') }
 }
@@ -41,6 +44,8 @@ function ScrollToTop() {
 
 function Shell() {
   const { dark, toggle } = useTheme()
+  const { online } = useInstall()
+  const { pathname } = useLocation()
   return (
     <>
       <header className="topbar">
@@ -51,22 +56,21 @@ function Shell() {
             </span>
             KaiEconomic
           </Link>
-          <nav className="nav" aria-label="Điều hướng chính">
-            {links.map((l) => (
-              <NavLink key={l.to} to={l.to} end={l.end}>
-                <l.icon size={16} aria-hidden /> {l.label}
-              </NavLink>
-            ))}
-            <NavLink to="/nguon">
-              <Library size={16} aria-hidden /> Nguồn
-            </NavLink>
-          </nav>
+          {!online && (
+            <span className="offline-pill" role="status">
+              <WifiOff size={13} aria-hidden /> Ngoại tuyến
+            </span>
+          )}
+          <Link to="/nguon" className="icon-btn" aria-label="Nguồn tham khảo">
+            <Library size={18} aria-hidden />
+          </Link>
           <button type="button" className="icon-btn" onClick={toggle} aria-label={dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}>
             {dark ? <Sun size={18} aria-hidden /> : <Moon size={18} aria-hidden />}
           </button>
         </div>
       </header>
       <main className="main">
+        <div className="page" key={pathname}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/hoc" element={<Learn />} />
@@ -78,6 +82,7 @@ function Shell() {
           <Route path="/nguon" element={<SourcesPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </div>
       </main>
       <nav className="tabbar" aria-label="Điều hướng chính">
         {links.map((l) => (

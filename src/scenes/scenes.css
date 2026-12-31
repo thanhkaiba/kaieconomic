@@ -74,16 +74,14 @@
   color: var(--brand-ink);
 }
 
-@media (max-width: 600px) {
-  /* Trên điện thoại, hình tràn hết chiều ngang để chữ trong hình đủ lớn. */
-  .scene {
-    margin-inline: -16px;
-    border-radius: 0;
-    border-inline: none;
-  }
-  .scene-stage {
-    padding: 10px 2px 4px;
-  }
+/* Trên điện thoại, hình tràn hết chiều ngang để chữ trong hình đủ lớn. */
+.scene {
+  margin-inline: -16px;
+  border-radius: 0;
+  border-inline: none;
+}
+.scene-stage {
+  padding: 10px 2px 4px;
 }
 
 /* ---- Màu dùng trong hình ---- */

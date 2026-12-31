@@ -9,14 +9,17 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  Download,
   Flag,
   Flame,
   Globe,
   RotateCcw,
   Search,
+  Share,
   Star,
   TrendingUp,
   Wallet,
+  X,
   type LucideIcon,
 } from 'lucide-react'
 import { Quiz } from '../components/Quiz'
@@ -26,6 +29,7 @@ import { allLessons, lessonPath, modules } from '../data'
 import { glossary } from '../data/glossary'
 import { sources } from '../data/sources'
 import type { Module, ModuleIcon, Question, ToolId } from '../data/types'
+import { dismissInstall, promptInstall, useInstall } from '../lib/pwa'
 import { addReviewXp, liveStreak, resetProgress, useAppState } from '../lib/store'
 import { LaiKep, LamPhat, MucTieu, TuDoTaiChinh } from '../tools/a'
 import { KhoanVay, NganSach, QuyKhanCap, SucKhoe } from '../tools/b'
@@ -93,6 +97,45 @@ function HeroArt() {
   )
 }
 
+/** Mời cài app lên màn hình chính; ẩn khi đã cài hoặc người dùng đã tắt. */
+function InstallCard() {
+  const { standalone, canPrompt, ios, dismissed } = useInstall()
+  if (standalone || dismissed) return null
+  return (
+    <section className="card flat install" aria-label="Cài ứng dụng">
+      <div className="icon-badge">
+        <Download size={22} aria-hidden />
+      </div>
+      <div className="install-body stack" style={{ gap: 8 }}>
+        <h3>Cài KaiEconomic lên điện thoại</h3>
+        {canPrompt ? (
+          <>
+            <p className="small muted">Mở nhanh từ màn hình chính, chạy toàn màn hình và học được cả khi không có mạng.</p>
+            <div>
+              <button type="button" className="btn" onClick={() => void promptInstall()}>
+                <Download size={16} aria-hidden /> Cài ứng dụng
+              </button>
+            </div>
+          </>
+        ) : ios ? (
+          <p className="small muted">
+            Trong Safari, bấm nút Chia sẻ <Share size={14} aria-hidden style={{ verticalAlign: '-2px' }} /> rồi chọn{' '}
+            <strong>Thêm vào Màn hình chính</strong>. App sẽ chạy toàn màn hình và học được cả khi không có mạng.
+          </p>
+        ) : (
+          <p className="small muted">
+            Mở menu của trình duyệt rồi chọn <strong>Cài đặt ứng dụng</strong> hoặc <strong>Thêm vào màn hình chính</strong>. App sẽ chạy
+            toàn màn hình và học được cả khi không có mạng.
+          </p>
+        )}
+      </div>
+      <button type="button" className="install-close" onClick={dismissInstall} aria-label="Ẩn lời mời cài ứng dụng">
+        <X size={18} aria-hidden />
+      </button>
+    </section>
+  )
+}
+
 export function Home() {
   const { state, doneCount, nextUp, moduleDone } = useProgress()
   const started = doneCount > 0
@@ -124,9 +167,9 @@ export function Home() {
       </section>
 
       <section className="card">
-        <div className="grid-3">
+        <div className="stats">
           <div className="stat">
-            <ProgressRing value={doneCount / allLessons.length} />
+            <ProgressRing value={doneCount / allLessons.length} size={52} />
             <div>
               <div className="stat-value">
                 {doneCount}/{allLessons.length}
@@ -140,7 +183,7 @@ export function Home() {
             </div>
             <div>
               <div className="stat-value">{streak}</div>
-              <div className="stat-label">ngày học liên tiếp</div>
+              <div className="stat-label">ngày liên tiếp</div>
             </div>
           </div>
           <div className="stat">
@@ -149,7 +192,7 @@ export function Home() {
             </div>
             <div>
               <div className="stat-value">{state.xp}</div>
-              <div className="stat-label">điểm kinh nghiệm</div>
+              <div className="stat-label">điểm XP</div>
             </div>
           </div>
         </div>
@@ -212,6 +255,8 @@ export function Home() {
           ))}
         </div>
       </section>
+
+      <InstallCard />
 
       <p className="footer-note">
         Nội dung là kiến thức phổ thông để bạn tự ra quyết định, không phải lời khuyên đầu tư cá nhân.

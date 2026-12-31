@@ -2,6 +2,7 @@
 :root {
   color-scheme: light;
   --bg: #f5f2ea;
+  --backdrop: #e6e1d5;
   --surface: #ffffff;
   --surface-2: #faf8f3;
   --ink: #1d1c19;
@@ -37,12 +38,14 @@
   --radius: 16px;
   --radius-sm: 10px;
   --shadow: 0 1px 2px rgba(40, 34, 20, 0.05), 0 6px 20px rgba(40, 34, 20, 0.06);
+  --app-w: 560px;
   --font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
   --bg: #101211;
+  --backdrop: #060707;
   --surface: #1a1c1b;
   --surface-2: #222524;
   --ink: #eceae4;
@@ -83,10 +86,13 @@
 }
 html {
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  background: var(--backdrop);
 }
 body {
   margin: 0;
-  background: var(--bg);
+  overscroll-behavior-y: none;
+  background: var(--backdrop);
   color: var(--ink);
   font-family: var(--font);
   font-size: 16px;
@@ -125,6 +131,16 @@ button {
   font: inherit;
   color: inherit;
   cursor: pointer;
+  touch-action: manipulation;
+}
+a {
+  touch-action: manipulation;
+}
+input,
+select,
+textarea {
+  /* Từ 16px trở lên để iOS không tự phóng to khi chạm vào ô nhập */
+  font-size: max(16px, 1rem);
 }
 :focus-visible {
   outline: 2px solid var(--brand);
@@ -146,7 +162,16 @@ button {
   white-space: nowrap;
 }
 
-/* ============ Shell ============ */
+/* ============ Shell (khung app điện thoại) ============ */
+/* App luôn là một cột rộng tối đa --app-w: trên điện thoại là toàn màn hình,
+   trên máy tính bảng và máy tính là một cột ở giữa. */
+#root {
+  max-width: var(--app-w);
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--bg);
+  position: relative;
+}
 .topbar {
   position: sticky;
   top: 0;
@@ -154,14 +179,14 @@ button {
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top);
 }
 .topbar-inner {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 10px 20px;
+  padding: 8px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 8px;
+  min-height: 56px;
 }
 .brand {
   display: flex;
@@ -170,6 +195,7 @@ button {
   font-weight: 700;
   letter-spacing: -0.01em;
   font-size: 1.05rem;
+  margin-right: auto;
 }
 .brand-mark {
   width: 32px;
@@ -180,32 +206,9 @@ button {
   place-items: center;
   color: var(--on-brand);
 }
-.nav {
-  display: flex;
-  gap: 4px;
-  margin-left: auto;
-}
-.nav a {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 12px;
-  border-radius: 999px;
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--muted);
-}
-.nav a:hover {
-  color: var(--ink);
-  background: var(--surface);
-}
-.nav a.active {
-  color: var(--brand-ink);
-  background: var(--brand-soft);
-}
 .icon-btn {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--surface);
@@ -213,61 +216,99 @@ button {
   place-items: center;
   flex: none;
 }
-.icon-btn:hover {
-  border-color: var(--line-strong);
+.icon-btn:active {
+  background: var(--surface-2);
+  transform: scale(0.94);
 }
 .main {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 28px 20px 110px;
+  padding: 20px max(16px, env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+.page {
+  animation: page-in 0.24s ease-out backwards;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 .narrow {
-  max-width: 720px;
   margin: 0 auto;
 }
 .tabbar {
-  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, var(--app-w));
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line);
+  padding: 6px max(6px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
 }
-@media (max-width: 760px) {
-  .nav {
-    display: none;
-  }
-  .topbar-inner {
-    padding: 8px 16px;
-  }
-  .topbar-inner .icon-btn {
-    margin-left: auto;
-  }
-  .main {
-    padding: 20px 16px 110px;
-  }
-  .tabbar {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 20;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    background: var(--surface);
-    border-top: 1px solid var(--line);
-    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-  }
-  .tabbar a {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    padding: 6px 2px;
-    font-size: 0.7rem;
-    font-weight: 500;
-    color: var(--muted);
-    border-radius: 12px;
-  }
-  .tabbar a.active {
-    color: var(--brand-ink);
-    background: var(--brand-soft);
-  }
+.tabbar a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: 6px 2px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--muted);
+  border-radius: 14px;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.tabbar a:active {
+  transform: scale(0.94);
+}
+.tabbar a.active {
+  color: var(--brand-ink);
+  background: var(--brand-soft);
+  font-weight: 600;
+}
+
+/* Thẻ mời cài app */
+.install {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.install-body {
+  flex: 1;
+  min-width: 0;
+}
+.install-close {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  flex: none;
+  margin: -6px -8px 0 0;
+}
+.offline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--warn);
+  background: var(--tint-warn);
+  border-radius: 999px;
+  padding: 4px 10px;
 }
 
 /* ============ Building blocks ============ */
@@ -320,14 +361,12 @@ button {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
-@media (max-width: 760px) {
-  .grid-2,
-  .grid-3 {
-    grid-template-columns: 1fr;
-  }
-  .grid-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.grid-2,
+.grid-3 {
+  grid-template-columns: 1fr;
+}
+.grid-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .btn {
   display: inline-flex;
@@ -451,21 +490,31 @@ button {
   max-width: 320px;
   justify-self: end;
 }
-@media (max-width: 760px) {
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 24px;
-  }
-  .hero-art {
-    max-width: 240px;
-    justify-self: center;
-    order: -1;
-  }
+.hero {
+  grid-template-columns: 1fr;
+  padding: 24px;
+}
+.hero-art {
+  max-width: 240px;
+  justify-self: center;
+  order: -1;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
 .stat {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
+  text-align: center;
+  gap: 8px;
+}
+.stats .icon-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
 }
 .stat-value {
   font-size: 1.5rem;
@@ -753,10 +802,8 @@ th.num {
   gap: 20px;
   align-items: start;
 }
-@media (max-width: 860px) {
-  .tool-layout {
-    grid-template-columns: 1fr;
-  }
+.tool-layout {
+  grid-template-columns: 1fr;
 }
 .field {
   display: flex;
@@ -802,6 +849,7 @@ th.num {
 }
 input[type='range'] {
   width: 100%;
+  height: 32px;
   accent-color: var(--brand);
 }
 .tiles {
@@ -1023,7 +1071,8 @@ details.data-table[open] summary {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fade-in {
+  .fade-in,
+  .page {
     animation: none;
   }
   * {

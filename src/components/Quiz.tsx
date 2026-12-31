@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { ArrowRight, Check, X } from 'lucide-react'
 import type { Question } from '../data/types'
+import { buzz } from '../lib/pwa'
 
 interface Shuffled {
   q: Question
@@ -34,6 +35,7 @@ export function Quiz({ questions, onFinish }: { questions: Question[]; onFinish:
   const pick = (original: number) => {
     if (answered) return
     setPicked(original)
+    buzz(original === q.answer ? 15 : [30, 60, 30])
     if (original === q.answer) setScore((s) => s + 1)
   }
 
