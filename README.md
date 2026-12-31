@@ -3,8 +3,8 @@
 Ứng dụng điện thoại để học kiến thức **kinh tế, dòng tiền, quản lý tiền và đầu tư** cho người không chuyên.
 Mỗi bài học có một hình minh hoạ động, ví dụ bằng tiền Việt, câu hỏi kiểm tra và nguồn sách để đọc thêm.
 
-App được làm dưới dạng PWA (ứng dụng web cài được): cài lên màn hình chính của Android hoặc iPhone, chạy toàn màn hình
-và dùng được khi không có mạng. Không cần máy chủ, không cần đăng nhập. Tiến độ học lưu ngay trên máy của người dùng.
+App phát hành dưới dạng APK Android: cài một lần, chạy toàn màn hình và dùng được khi không có mạng.
+Không cần máy chủ, không cần đăng nhập. Tiến độ học lưu ngay trên máy của người dùng.
 
 ## Có gì trong app
 
@@ -15,31 +15,28 @@ và dùng được khi không có mạng. Không cần máy chủ, không cần 
 - **Trang nguồn tham khảo**: sách, nghiên cứu gốc, văn bản và số liệu chính thức. Mỗi bài cũng ghi nguồn ở cuối bài.
 - Giao diện thiết kế cho điện thoại: thanh điều hướng ở đáy, vùng chạm lớn, tránh tai thỏ và thanh cử chỉ, có rung nhẹ khi trả lời
   câu hỏi, giao diện sáng và tối. Trên máy tính, app hiện thành một cột ở giữa màn hình.
-- Cài được lên màn hình chính và chạy ngoại tuyến sau lần mở đầu tiên.
+- Mọi nội dung nằm sẵn trong app, chạy không cần mạng.
 
-## Cài lên điện thoại
+## Build APK Android
 
-App cần được đặt trên một địa chỉ HTTPS (xem phần "Chạy thử" để tạo bản phát hành). Sau khi mở địa chỉ đó trên điện thoại:
-
-- **Android (Chrome)**: bấm nút "Cài ứng dụng" ở trang chủ, hoặc mở menu trình duyệt rồi chọn "Cài đặt ứng dụng".
-- **iPhone (Safari)**: bấm nút Chia sẻ rồi chọn "Thêm vào Màn hình chính".
-
-Từ lần mở thứ hai, app chạy được cả khi không có mạng. Khi có bản mới, app tự cập nhật ở lần mở kế tiếp có mạng.
-
-## Bản Android (APK)
-
-Thư mục `android/` là dự án Android tạo bằng Capacitor: bọc bản build trong `dist/` vào một WebView, mọi tệp nằm sẵn trong APK
-nên app chạy không cần mạng. Cần JDK 21 và Android SDK (platform 36, build-tools 36), biến môi trường `ANDROID_HOME` trỏ tới SDK.
+Thư mục `android/` là dự án Android tạo bằng Capacitor: bọc bản build trong `dist/` vào một WebView, mọi tệp nằm sẵn trong APK.
+Cần Node.js 22, JDK 21 và Android SDK (platform 36, build-tools 36), biến môi trường `ANDROID_HOME` trỏ tới SDK.
 
 ```bash
 npm install
-npm run apk        # build web, đồng bộ sang android/, tạo APK
-# Kết quả: android/app/build/outputs/apk/debug/app-debug.apk
+npm run apk        # build web, đồng bộ sang android/, tạo APK bản release đã ký
+# Kết quả: android/app/build/outputs/apk/release/app-release.apk
 ```
 
-Đây là bản "debug", ký bằng khoá tạm của máy build: cài trực tiếp lên máy Android được (cần cho phép cài từ nguồn ngoài),
-nhưng chưa dùng để đưa lên Google Play. Muốn phát hành chính thức cần tạo khoá ký riêng và build bản release.
-Bản Android yêu cầu Android 7.0 trở lên; nút Back lùi một trang, ở trang chủ thì thu app về nền.
+Cài trực tiếp tệp APK lên máy Android 7.0 trở lên (cần cho phép cài từ nguồn ngoài). Nút Back lùi một trang, ở trang chủ thì
+thu app về nền. Khi ra bản mới, tăng `versionCode` và `versionName` trong `android/app/build.gradle`.
+
+### Khoá ký
+
+Khoá ký nằm ngay trong repo: `android/kaieconomic-release.jks`, mật khẩu trong `android/keystore.properties`. Nhờ vậy máy nào
+build cũng ra APK cùng chữ ký và cài đè lên bản cũ được. Vì repo công khai, ai cũng có thể dùng khoá này để ký một APK mang
+cùng chữ ký: chỉ nên cài APK do chính bạn build hoặc lấy từ nguồn bạn tin. Nếu sau này đưa app lên Google Play, hãy tạo một
+khoá mới và giữ riêng.
 
 ## Chạy thử
 
@@ -49,12 +46,11 @@ Cần Node.js 20.19 trở lên (hoặc 22.12 trở lên).
 npm install
 npm run dev        # mở http://localhost:5173
 npm test           # kiểm tra các công thức tài chính
-npm run build      # tạo bản phát hành trong thư mục dist/
-npm run preview    # xem thử bản phát hành
+npm run build      # tạo bản build trong thư mục dist/ (đầu vào của APK)
+npm run preview    # xem thử bản build
 ```
 
-Bản build dùng đường dẫn tương đối và `HashRouter`, nên có thể đặt thư mục `dist/` lên bất kỳ dịch vụ
-lưu trữ tĩnh nào (GitHub Pages, Netlify, Cloudflare Pages…) mà không cần cấu hình thêm.
+Phần giao diện là một app web thông thường nên chạy thử được ngay trong trình duyệt bằng các lệnh trên.
 
 ## Cấu trúc
 
