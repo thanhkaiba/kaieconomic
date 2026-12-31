@@ -1,0 +1,91 @@
+import { useMemo, useState } from 'react'
+import { ArrowRight, Check, X } from 'lucide-react'
+import type { Question } from '../data/types'
+
+interface Shuffled {
+  q: Question
+  /** Thứ tự hiển thị: order[i] là vị trí gốc của lựa chọn thứ i */
+  order: number[]
+}
+
+function shuffle<T>(items: T[]): T[] {
+  const a = [...items]
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
+}
+
+/** Hỏi từng câu một, chấm ngay và giải thích. Gọi onFinish(số câu đúng) khi xong. */
+export function Quiz({ questions, onFinish }: { questions: Question[]; onFinish: (score: number) => void }) {
+  const items: Shuffled[] = useMemo(
+    () => questions.map((q) => ({ q, order: shuffle(q.options.map((_, i) => i)) })),
+    [questions],
+  )
+  const [index, setIndex] = useState(0)
+  const [picked, setPicked] = useState<number | null>(null)
+  const [score, setScore] = useState(0)
+
+  const { q, order } = items[index]
+  const answered = picked !== null
+  const last = index === items.length - 1
+
+  const pick = (original: number) => {
+    if (answered) return
+    setPicked(original)
+    if (original === q.answer) setScore((s) => s + 1)
+  }
+
+  const next = () => {
+    if (last) {
+      onFinish(score)
+      return
+    }
+    setIndex(index + 1)
+    setPicked(null)
+  }
+
+  return (
+    <div className="stack">
+      <div className="spread">
+        <span className="small muted">
+          Câu {index + 1}/{items.length}
+        </span>
+        <div className="quiz-dots" aria-hidden>
+          {items.map((_, i) => (
+            <span key={i} className={i <= index ? 'on' : ''} />
+          ))}
+        </div>
+      </div>
+      <h3 style={{ fontSize: '1.1rem', lineHeight: 1.45 }}>{q.q}</h3>
+      <div className="stack" style={{ gap: 10 }}>
+        {order.map((original, i) => {
+          const isCorrect = original === q.answer
+          const cls = !answered ? '' : isCorrect ? 'correct' : original === picked ? 'wrong' : ''
+          return (
+            <button key={original} type="button" className={`quiz-option ${cls}`} disabled={answered} onClick={() => pick(original)}>
+              <span className="letter">
+                {answered && isCorrect ? <Check size={14} aria-label="Đáp án đúng" /> : answered && original === picked ? <X size={14} aria-label="Bạn đã chọn, chưa đúng" /> : 'ABCD'[i]}
+              </span>
+              <span>{q.options[original]}</span>
+            </button>
+          )
+        })}
+      </div>
+      {answered && (
+        <div className={`callout ${picked === q.answer ? 'tip' : 'warn'} fade-in`} role="status">
+          {picked === q.answer ? <Check size={18} aria-hidden /> : <X size={18} aria-hidden />}
+          <div>
+            <b>{picked === q.answer ? 'Chính xác.' : 'Chưa đúng.'}</b> {q.explain}
+          </div>
+        </div>
+      )}
+      <div className="row" style={{ justifyContent: 'flex-end' }}>
+        <button type="button" className="btn" disabled={!answered} onClick={next}>
+          {last ? 'Xem kết quả' : 'Câu tiếp theo'} <ArrowRight size={16} aria-hidden />
+        </button>
+      </div>
+    </div>
+  )
+}
