@@ -7,6 +7,7 @@ import { Rich } from '../components/ui'
 import { allLessons, lessonById, lessonPath } from '../data'
 import { extras } from '../data/extras'
 import { photos } from '../data/photos'
+import { PhotoCredit } from '../components/Sources'
 import { sourceById } from '../data/sources'
 import type { Block } from '../data/types'
 import { XP_PER_CORRECT, XP_PER_LESSON, completeLesson, useAppState } from '../lib/store'
@@ -150,11 +151,7 @@ export function LessonPage() {
         <figure key={p.src} className="photo">
           <img src={p.src} alt={p.alt} loading="lazy" />
           <figcaption>
-            {p.caption} Ảnh: {p.credit}, {p.license},{' '}
-            <a href={p.sourceUrl} target="_blank" rel="noreferrer">
-              nguồn
-            </a>
-            .
+            {p.caption} <PhotoCredit p={p} />
           </figcaption>
         </figure>
       ))}
@@ -233,7 +230,10 @@ export function LessonPage() {
           {extra.sources.map((id) => (
             <SourceItem key={id} s={sourceById[id]} />
           ))}
-          <p className="small muted">Hình minh hoạ do KaiEconomic tự vẽ.</p>
+          <p className="small muted">
+            Hình minh hoạ động do KaiEconomic tự vẽ.
+            {(photos[lesson.id] ?? []).length > 0 && ' Ảnh tư liệu lấy từ Wikimedia Commons, tác giả và giấy phép ghi ngay dưới ảnh.'}
+          </p>
         </section>
       )}
 

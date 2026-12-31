@@ -9,7 +9,7 @@ và dùng được khi không có mạng. Không cần máy chủ, không cần 
 ## Có gì trong app
 
 - **30 bài học, 6 chặng**: Kinh tế quanh ta · Dòng tiền cá nhân · Quản lý tiền · Đầu tư căn bản · Tâm lý và cạm bẫy · Lập kế hoạch.
-- **30 hình minh hoạ động** tự vẽ bằng SVG, mỗi bài một hình. Ba hình cho phép tương tác (lãi suất, cung cầu, đòn bẩy). Có nút "Xem lại", và tự tắt chuyển động nếu máy bật chế độ giảm chuyển động.
+- **30 hình minh hoạ động** tự vẽ bằng SVG, mỗi bài một hình, cùng 6 ảnh tư liệu lịch sử có ghi nguồn. Ba hình cho phép tương tác (lãi suất, cung cầu, đòn bẩy). Có nút "Xem lại", và tự tắt chuyển động nếu máy bật chế độ giảm chuyển động.
 - **8 công cụ tính**: lãi kép, ngân sách 50/30/20, quỹ khẩn cấp, lạm phát, khoản vay (trả góp đều, gốc đều, lãi phẳng), mục tiêu tiết kiệm, tự do tài chính, kiểm tra sức khoẻ tài chính.
 - **Ôn tập** ngẫu nhiên, **từ điển** 50 thuật ngữ, điểm kinh nghiệm và chuỗi ngày học.
 - **Trang nguồn tham khảo**: sách, nghiên cứu gốc, văn bản và số liệu chính thức. Mỗi bài cũng ghi nguồn ở cuối bài.
@@ -92,4 +92,9 @@ hoặc có giấy phép cho phép dùng lại (ví dụ Creative Commons).
 Nội dung nhằm mục đích giáo dục, không phải lời khuyên đầu tư hay tư vấn tài chính cá nhân.
 Lợi nhuận trong quá khứ không bảo đảm cho tương lai. Với quyết định lớn, hãy hỏi thêm người có chuyên môn.
 
-Hình minh hoạ trong app do dự án tự vẽ. Tên sách và tác giả được trích dẫn để người học tìm đọc bản gốc.
+Hình minh hoạ động trong app do dự án tự vẽ. Tên sách và tác giả được trích dẫn để người học tìm đọc bản gốc.
+
+Sáu ảnh tư liệu trong `public/photos/` lấy từ Wikimedia Commons, thuộc phạm vi công cộng hoặc có giấy phép CC0 / CC BY-SA.
+Tác giả, giấy phép và đường dẫn gốc của từng ảnh ghi trong `src/data/photos.ts`, hiện ngay dưới ảnh và ở trang Nguồn tham khảo.
+Ảnh siêu lạm phát Đức 1923 dùng giấy phép CC BY-SA 3.0 DE (Bundesarchiv, Bild 102-00104 / Pahl, Georg): khi dùng lại phải ghi công
+và giữ nguyên giấy phép.

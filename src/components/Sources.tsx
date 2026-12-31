@@ -1,5 +1,6 @@
 import { BookOpen, Database, FileText } from 'lucide-react'
 import type { Source } from '../data/sources'
+import type { Photo } from '../data/photos'
 
 const icons = { book: BookOpen, paper: FileText, data: Database }
 
@@ -24,5 +25,26 @@ export function SourceItem({ s }: { s: Source }) {
         </div>
       </div>
     </div>
+  )
+}
+
+/** Dòng ghi công cho ảnh tư liệu: tác giả, giấy phép, đường dẫn tới trang gốc. */
+export function PhotoCredit({ p }: { p: Photo }) {
+  return (
+    <span className="photo-credit">
+      Ảnh: {p.credit},{' '}
+      {p.licenseUrl ? (
+        <a href={p.licenseUrl} target="_blank" rel="noreferrer">
+          {p.license}
+        </a>
+      ) : (
+        p.license
+      )}
+      , qua{' '}
+      <a href={p.sourceUrl} target="_blank" rel="noreferrer">
+        Wikimedia Commons
+      </a>
+      .
+    </span>
   )
 }

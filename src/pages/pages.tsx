@@ -23,10 +23,11 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { Quiz } from '../components/Quiz'
-import { SourceItem } from '../components/Sources'
+import { PhotoCredit, SourceItem } from '../components/Sources'
 import { ProgressBar, ProgressRing } from '../components/ui'
 import { allLessons, lessonPath, modules } from '../data'
 import { glossary } from '../data/glossary'
+import { allPhotos } from '../data/photos'
 import { sources } from '../data/sources'
 import type { Module, ModuleIcon, Question, ToolId } from '../data/types'
 import { dismissInstall, promptInstall, useInstall } from '../lib/pwa'
@@ -541,6 +542,18 @@ export function SourcesPage() {
             ))}
         </section>
       ))}
+      <section className="card stack">
+        <h2>Ảnh tư liệu</h2>
+        <p className="small muted">Ảnh đã được thu nhỏ để tải nhanh trên điện thoại, nội dung không chỉnh sửa.</p>
+        {allPhotos.map((p) => (
+          <div key={p.src} className="photo-row">
+            <img src={p.src} alt="" loading="lazy" />
+            <p className="small">
+              {p.alt}. <PhotoCredit p={p} />
+            </p>
+          </div>
+        ))}
+      </section>
       <section className="card stack">
         <h2>Hình ảnh và phông chữ</h2>
         <p className="small">
