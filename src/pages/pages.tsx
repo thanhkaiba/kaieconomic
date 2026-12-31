@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import {
   ArrowLeftRight,
@@ -144,13 +144,27 @@ export function Home() {
 
   return (
     <div className="stack-lg fade-in">
-      <section className="hero">
+      <section className={`hero ${started ? 'compact' : ''}`}>
         <div className="stack">
-          <h1>Hiểu về tiền, bằng ngôn ngữ đời thường</h1>
-          <p>
-            30 bài học ngắn có hình minh hoạ động về kinh tế, dòng tiền, quản lý tiền và đầu tư. Mỗi bài 5 phút, có câu hỏi kiểm tra và
-            công cụ để thử với con số của chính bạn.
-          </p>
+          {started && nextUp ? (
+            <>
+              <div className="eyebrow">Bài tiếp theo · {nextUp.module.title}</div>
+              <h1>{nextUp.lesson.title}</h1>
+            </>
+          ) : started ? (
+            <>
+              <div className="eyebrow">Đã học xong cả 30 bài</div>
+              <h1>Ôn lại để nhớ lâu</h1>
+            </>
+          ) : (
+            <>
+              <h1>Hiểu về tiền, bằng ngôn ngữ đời thường</h1>
+              <p>
+                30 bài học ngắn có hình minh hoạ động về kinh tế, dòng tiền, quản lý tiền và đầu tư. Mỗi bài 5 phút, có câu hỏi kiểm tra và
+                công cụ để thử với con số của chính bạn.
+              </p>
+            </>
+          )}
           <div className="row wrap">
             {nextUp ? (
               <Link to={lessonPath(nextUp)} className="btn">
@@ -161,10 +175,9 @@ export function Home() {
                 Ôn tập <ArrowRight size={16} aria-hidden />
               </Link>
             )}
-            {nextUp && started && <span className="small" style={{ color: 'rgba(255,255,255,0.86)' }}>{nextUp.lesson.title}</span>}
           </div>
         </div>
-        <HeroArt />
+        {!started && <HeroArt />}
       </section>
 
       <section className="card">
@@ -193,7 +206,7 @@ export function Home() {
             </div>
             <div>
               <div className="stat-value">{state.xp}</div>
-              <div className="stat-label">điểm XP</div>
+              <div className="stat-label">điểm thưởng</div>
             </div>
           </div>
         </div>
@@ -202,7 +215,7 @@ export function Home() {
       <section className="stack">
         <div className="spread">
           <h2>Lộ trình 6 chương</h2>
-          <Link to="/hoc" className="small" style={{ color: 'var(--brand-ink)', fontWeight: 600 }}>
+          <Link to="/hoc" className="text-link">
             Xem tất cả bài học
           </Link>
         </div>
@@ -238,7 +251,7 @@ export function Home() {
       <section className="stack">
         <div className="spread">
           <h2>Công cụ tính nhanh</h2>
-          <Link to="/cong-cu" className="small" style={{ color: 'var(--brand-ink)', fontWeight: 600 }}>
+          <Link to="/cong-cu" className="text-link">
             Tất cả công cụ
           </Link>
         </div>
@@ -272,7 +285,7 @@ export function Home() {
 // ---------- Lộ trình học ----------
 
 export function Learn() {
-  const { state, doneCount, moduleDone } = useProgress()
+  const { state, doneCount, nextUp, moduleDone } = useProgress()
   return (
     <div className="narrow stack-lg fade-in">
       <header className="stack" style={{ gap: 8 }}>
@@ -293,7 +306,8 @@ export function Learn() {
                 <div className="eyebrow">Chương {mi + 1}</div>
                 <h2>{m.title}</h2>
               </div>
-              <span className="chip">
+              <span className={`chip ${moduleDone(m) === m.lessons.length ? 'good' : ''}`}>
+                {moduleDone(m) === m.lessons.length && <Check size={13} aria-label="Đã xong" />}
                 {moduleDone(m)}/{m.lessons.length}
               </span>
             </div>
@@ -301,14 +315,16 @@ export function Learn() {
             <div>
               {m.lessons.map((l, i) => {
                 const done = state.completed[l.id]
+                const isNext = doneCount > 0 && nextUp?.lesson.id === l.id
                 return (
-                  <Link key={l.id} to={`/hoc/${m.id}/${l.id}`} className="lesson-row">
+                  <Link key={l.id} to={`/hoc/${m.id}/${l.id}`} className={`lesson-row ${isNext ? 'next' : ''}`} aria-current={isNext ? 'step' : undefined}>
                     <span className={`lesson-num ${done ? 'done' : ''}`}>{done ? <Check size={15} aria-label="Đã học" /> : i + 1}</span>
                     <span style={{ flex: 1 }}>
                       <span style={{ fontWeight: 500 }}>{l.title}</span>
                       <span className="small muted row" style={{ gap: 6 }}>
                         <Clock size={12} aria-hidden /> {l.minutes} phút
                         {done && ` · ${done.score}/${done.total} câu đúng`}
+                        {isNext && <span className="chip good">Học tiếp</span>}
                       </span>
                     </span>
                     <ChevronRight size={18} className="muted" aria-hidden />
@@ -390,15 +406,18 @@ export function ToolPage() {
       </header>
       <View />
       {related.length > 0 && (
-        <div className="row wrap small">
-          <BookOpen size={16} className="muted" aria-hidden />
-          <span className="muted">Bài học liên quan:</span>
-          {related.map((l) => (
-            <Link key={l.lesson.id} to={lessonPath(l)} style={{ color: 'var(--brand-ink)', fontWeight: 600 }}>
-              {l.lesson.title}
-            </Link>
-          ))}
-        </div>
+        <section className="card stack" style={{ gap: 4 }}>
+          <h2 style={{ fontSize: '1rem' }}>Bài học liên quan</h2>
+          <div>
+            {related.map((l) => (
+              <Link key={l.lesson.id} to={lessonPath(l)} className="lesson-row">
+                <BookOpen size={18} className="muted" aria-hidden />
+                <span style={{ flex: 1, fontWeight: 500 }}>{l.lesson.title}</span>
+                <ChevronRight size={18} className="muted" aria-hidden />
+              </Link>
+            ))}
+          </div>
+        </section>
       )}
       <p className="small muted">Kết quả chỉ để tham khảo và phụ thuộc vào các giả định bạn nhập. Lợi nhuận thực tế không đều và không được bảo đảm.</p>
     </div>
@@ -429,6 +448,12 @@ export function Review() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [round])
 
+  // Có kết quả thì cuộn để điểm số nằm giữa màn hình.
+  const resultBox = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (result !== null) resultBox.current?.scrollIntoView({ block: 'center' })
+  }, [result])
+
   return (
     <div className="narrow stack-lg fade-in">
       <header className="stack" style={{ gap: 8 }}>
@@ -449,12 +474,12 @@ export function Review() {
             }}
           />
         ) : (
-          <div className="stack fade-in" style={{ alignItems: 'center', textAlign: 'center' }}>
+          <div ref={resultBox} className="stack fade-in" style={{ alignItems: 'center', textAlign: 'center' }}>
             <div className="result-score">
               {result}/{questions.length}
             </div>
             <p>{result >= questions.length - 1 ? 'Rất chắc kiến thức.' : result >= questions.length / 2 ? 'Khá ổn, ôn thêm vài lượt nữa nhé.' : 'Nên xem lại các bài học rồi quay lại thử tiếp.'}</p>
-            <span className="chip good">+{result * 5} điểm kinh nghiệm</span>
+            <span className="chip good">+{result * 5} điểm thưởng</span>
             <div className="row wrap" style={{ justifyContent: 'center' }}>
               <button
                 type="button"
@@ -489,8 +514,10 @@ function fold(s: string) {
 
 export function Glossary() {
   const [query, setQuery] = useState('')
-  const q = fold(query.trim())
-  const items = q ? glossary.filter((t) => fold(t.term).includes(q) || fold(t.def).includes(q)) : glossary
+  const q = fold(query.trim().replace(/\s+/g, ' '))
+  // Thuật ngữ khớp tên xếp trước, khớp trong phần giải thích xếp sau.
+  const inTerm = glossary.filter((t) => fold(t.term).includes(q))
+  const items = q ? [...inTerm, ...glossary.filter((t) => !inTerm.includes(t) && fold(t.def).includes(q))] : glossary
   return (
     <div className="narrow stack-lg fade-in">
       <header className="stack" style={{ gap: 8 }}>
@@ -502,6 +529,11 @@ export function Glossary() {
         <span className="sr-only">Tìm thuật ngữ</span>
         <input type="search" placeholder="Tìm thuật ngữ, gõ không dấu cũng được" value={query} onChange={(e) => setQuery(e.target.value)} />
       </label>
+      {q && items.length > 0 && (
+        <p className="small muted" role="status" style={{ marginTop: -12 }}>
+          {items.length} kết quả
+        </p>
+      )}
       <dl className="card" style={{ margin: 0, paddingTop: 6, paddingBottom: 6 }}>
         {items.map((t) => (
           <div key={t.term} className="term">

@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { AlertTriangle, CircleCheck, CircleX } from 'lucide-react'
 import { num } from '../lib/format'
 
@@ -12,11 +12,11 @@ export function Rich({ text }: { text: string }) {
   )
 }
 
-export function ProgressBar({ value, label }: { value: number; label?: string }) {
+export function ProgressBar({ value, label, tone }: { value: number; label?: string; tone?: Tone }) {
   const pct = Math.round(Math.max(0, Math.min(1, value)) * 100)
   return (
     <div className="progress-track" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
-      <div className="progress-fill" style={{ width: `${pct}%` }} />
+      <div className="progress-fill" style={{ width: `${pct}%`, background: tone ? `var(--${tone})` : undefined }} />
     </div>
   )
 }
@@ -56,6 +56,16 @@ export function Status({ tone, children }: { tone: Tone; children: ReactNode }) 
     <span className={`status ${tone}`}>
       <Icon size={14} aria-hidden /> {children}
     </span>
+  )
+}
+
+/** Dòng kết quả chính, dính dưới thanh trên cùng để luôn thấy khi đang chỉnh số. */
+export function ResultBar({ label, value }: { label: string; value: ReactNode }) {
+  return (
+    <div className="result-bar" role="status">
+      <span className="small">{label}</span>
+      <b>{value}</b>
+    </div>
   )
 }
 
@@ -127,7 +137,7 @@ export function MoneyField({
               digits = digits.slice(0, before - 1) + digits.slice(before)
               before -= 1
             }
-            digits = digits.slice(0, 14)
+            digits = digits.slice(0, 12)
             const next = digits ? Number(digits) : 0
             // Số 0 ở đầu bị bỏ khi định dạng lại, nên con trỏ cũng lùi theo.
             const dropped = digits.length - (next === 0 ? 0 : String(next).length)
@@ -202,6 +212,7 @@ export function NumField({
         step={step}
         value={value}
         aria-label={label}
+        style={{ '--fill': `${max > min ? ((Math.max(min, Math.min(max, value)) - min) / (max - min)) * 100 : 0}%` } as CSSProperties}
         onChange={(e) => {
           setDraft(null)
           onChange(Number(e.target.value))
@@ -261,7 +272,7 @@ export function SegBar({ parts, label }: { parts: Part[]; label: string }) {
             <div
               key={p.name}
               title={`${p.name}: ${Math.round(share * 100)}%`}
-              style={{ flexGrow: p.value, flexBasis: 0, background: p.color, color: p.darkText ? '#0b0b0b' : '#fff' }}
+              style={{ flexGrow: p.value, flexBasis: 0, background: p.color, color: '#0b0b0b' }}
             >
               {share >= 0.09 ? (p.text ?? `${Math.round(share * 100)}%`) : ''}
             </div>

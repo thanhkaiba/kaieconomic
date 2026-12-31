@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { LineChart } from '../components/LineChart'
-import { MoneyField, NumField, Status, Tile } from '../components/ui'
+import { MoneyField, NumField, ResultBar, Status, Tile } from '../components/ui'
 import {
   fireNumber,
   futurePrice,
@@ -30,6 +30,7 @@ export function LaiKep() {
 
   return (
     <div className="tool-layout">
+      <ResultBar label={`Sau ${years} năm bạn có`} value={compactVnd(end.value)} />
       <div className="card stack">
         <MoneyField label="Số tiền ban đầu" value={principal} onChange={setPrincipal} />
         <MoneyField label="Góp thêm mỗi tháng" value={monthly} onChange={setMonthly} />
@@ -86,6 +87,7 @@ export function LamPhat() {
 
   return (
     <div className="tool-layout">
+      <ResultBar label={`Sức mua còn lại sau ${years} năm`} value={compactVnd(left)} />
       <div className="card stack">
         <MoneyField label="Số tiền hôm nay" value={amount} onChange={setAmount} />
         <NumField label="Lạm phát trung bình" value={inflation} onChange={setInflation} suffix="%/năm" min={0} max={15} step={0.5} hint="Việt Nam những năm gần đây thường quanh mức 3–4,5%/năm." />
@@ -138,6 +140,7 @@ export function MucTieu() {
 
   return (
     <div className="tool-layout">
+      <ResultBar label="Mỗi tháng cần góp" value={monthly === 0 ? '0 ₫' : compactVnd(Math.ceil(monthly / 1000) * 1000)} />
       <div className="card stack">
         <MoneyField label="Số tiền mục tiêu" value={target} onChange={setTarget} />
         <MoneyField label="Hiện đã có" value={current} onChange={setCurrent} />
@@ -185,6 +188,7 @@ export function TuDoTaiChinh() {
 
   return (
     <div className="tool-layout">
+      <ResultBar label={`Tới đích ${compactVnd(goal)} sau`} value={goal <= 0 ? '—' : reachable ? duration(months) : 'trên 100 năm'} />
       <div className="card stack">
         <MoneyField label="Chi tiêu mỗi tháng (giá hôm nay)" value={expense} onChange={setExpense} />
         <MoneyField label="Tài sản đầu tư hiện có" value={assets} onChange={setAssets} hint="Không tính nhà đang ở và quỹ khẩn cấp." />

@@ -62,7 +62,7 @@ export function TraTruoc() {
       <T x={20} y={24} anchor="start" weight={700} size={12}>Tiêu trước, còn lại mới để dành</T>
       <rect x={20} y={34} width={320} height={28} rx={6} fill="var(--surface)" stroke="var(--line-strong)" />
       <rect x={21} y={35} width={318} height={26} rx={5} fill="var(--s2)" className="grow-x" style={d(0.3, 1.8)} />
-      <T x={180} y={52} weight={600} size={11} fill="#fff" className="fade" style={d(1.2)}>Chi tiêu lấn dần hết cả tháng lương</T>
+      <T x={180} y={52} weight={600} size={11} fill="#0b0b0b" className="fade" style={d(1.2)}>Chi tiêu lấn dần hết cả tháng lương</T>
       <T x={340} y={80} anchor="end" weight={600} size={11} fill="var(--bad)" className="fade" style={d(2.2)}>Cuối tháng: để dành được 0 ₫</T>
 
       <T x={20} y={118} anchor="start" weight={700} size={12}>Trả cho mình trước</T>
@@ -70,10 +70,10 @@ export function TraTruoc() {
       <rect x={21} y={129} width={63} height={26} rx={5} fill="var(--s3)" className="grow-x" style={d(2.8, 0.6)} />
       <g className="pop" style={d(3.3)}>
         <I icon={Lock} x={36} y={142} s={13} color="#fff" sw={2.4} />
-        <T x={62} y={146} weight={700} size={11} fill="#fff">20%</T>
+        <T x={62} y={146} weight={700} size={11} fill="#0b0b0b">20%</T>
       </g>
       <rect x={86} y={129} width={253} height={26} rx={5} fill="var(--s2)" className="grow-x" style={d(3.8, 1.4)} />
-      <T x={212} y={146} weight={600} size={11} fill="#fff" className="fade" style={d(4.5)}>Thoải mái tiêu 80% còn lại</T>
+      <T x={212} y={146} weight={600} size={11} fill="#0b0b0b" className="fade" style={d(4.5)}>Thoải mái tiêu 80% còn lại</T>
       <T x={340} y={174} anchor="end" weight={600} size={11} fill="var(--good)" className="fade" style={d(5.2)}>Cuối tháng: đã có 20% từ ngày đầu</T>
     </Svg>
   )
@@ -125,18 +125,18 @@ export function LaiPhang() {
     <Svg label="Vay 12 triệu trong 12 tháng với lãi 1% mỗi tháng. Tính theo dư nợ giảm dần, tiền lãi nhỏ dần từ 120 nghìn về 10 nghìn, tổng 780 nghìn. Tính theo lãi phẳng, tháng nào cũng 120 nghìn, tổng 1 triệu 440 nghìn.">
       <T x={90} y={18} weight={700} size={12}>Dư nợ giảm dần</T>
       <T x={270} y={18} weight={700} size={12}>Lãi phẳng</T>
-      <T x={90} y={33} size={10} fill="var(--muted)">tiền lãi từng tháng</T>
-      <T x={270} y={33} size={10} fill="var(--muted)">tiền lãi từng tháng</T>
+      <T x={90} y={33} size={11} fill="var(--muted)">tiền lãi từng tháng</T>
+      <T x={270} y={33} size={11} fill="var(--muted)">tiền lãi từng tháng</T>
       {months.map((k) => bar(20, k, ((12 - k) / 12) * 96, 'var(--s3)'))}
       {months.map((k) => bar(200, k, 96, 'var(--s2)'))}
       <line x1={14} y1={56} x2={346} y2={56} stroke="var(--muted)" strokeWidth={1.5} strokeDasharray="6 4" />
-      <T x={180} y={51} size={9.5} fill="var(--muted)">120.000 ₫</T>
+      <T x={180} y={51} size={10.5} fill="var(--muted)">120.000 ₫</T>
       <line x1={14} y1={152} x2={166} y2={152} stroke="var(--axis)" />
       <line x1={194} y1={152} x2={346} y2={152} stroke="var(--axis)" />
-      <T x={24} y={165} size={9.5} fill="var(--muted)">T1</T>
-      <T x={156} y={165} size={9.5} fill="var(--muted)">T12</T>
-      <T x={204} y={165} size={9.5} fill="var(--muted)">T1</T>
-      <T x={336} y={165} size={9.5} fill="var(--muted)">T12</T>
+      <T x={24} y={165} size={10.5} fill="var(--muted)">T1</T>
+      <T x={156} y={165} size={10.5} fill="var(--muted)">T12</T>
+      <T x={204} y={165} size={10.5} fill="var(--muted)">T1</T>
+      <T x={336} y={165} size={10.5} fill="var(--muted)">T12</T>
       <T x={90} y={186} weight={700} size={11.5} className="fade" style={d(1.8)}>Tổng lãi 780.000 ₫</T>
       <T x={270} y={186} weight={700} size={11.5} fill="var(--bad)" className="fade" style={d(1.8)}>Tổng lãi 1.440.000 ₫</T>
     </Svg>
@@ -304,7 +304,7 @@ export function CoPhan() {
       <T x={86} y={176} size={11} weight={700}>Phần của bạn: 10 tỷ</T>
 
       <Arrow x1={134} y1={96} x2={190} y2={96} className="fade" style={d(1)} />
-      <T x={162} y={86} size={10} fill="var(--muted)" className="fade" style={d(1)}>làm ăn tốt</T>
+      <T x={162} y={86} size={11} fill="var(--muted)" className="fade" style={d(1)}>làm ăn tốt</T>
 
       <T x={264} y={20} weight={700} size={12}>10 năm sau</T>
       <g className="pop" style={d(1.6, 0.9)}>
@@ -313,7 +313,7 @@ export function CoPhan() {
       </g>
       <T x={264} y={160} size={10.5} fill="var(--muted)">Công ty trị giá 300 tỷ</T>
       <T x={264} y={176} size={11} weight={700}>Phần của bạn: 30 tỷ</T>
-      <T x={180} y={195} size={10} fill="var(--muted)">Tỷ lệ sở hữu vẫn là 10%, giá trị tăng gấp ba</T>
+      <T x={180} y={195} size={11} fill="var(--muted)">Tỷ lệ sở hữu vẫn là 10%, giá trị tăng gấp ba</T>
     </Svg>
   )
 }
@@ -391,7 +391,7 @@ export function BaKenh() {
           <T x={p.x + 52} y={153} size={10.5} weight={600}>{p.b}</T>
         </g>
       ))}
-      <T x={180} y={184} size={10} fill="var(--muted)">Trục ngang là thời gian, trục dọc là giá</T>
+      <T x={180} y={184} size={11} fill="var(--muted)">Trục ngang là thời gian, trục dọc là giá</T>
     </Svg>
   )
 }
@@ -506,9 +506,9 @@ export function DinhKy() {
       })}
       <g>
         <line x1={52} y1={193} x2={66} y2={193} stroke="var(--s1)" strokeWidth={2.5} strokeLinecap="round" />
-        <T x={70} y={196.5} anchor="start" size={9.5} fill="var(--muted)">giá một chứng chỉ quỹ</T>
+        <T x={70} y={196.5} anchor="start" size={10.5} fill="var(--muted)">giá một chứng chỉ quỹ</T>
         <rect x={190} y={188.5} width={9} height={9} rx={2} fill="var(--s2)" />
-        <T x={203} y={196.5} anchor="start" size={9.5} fill="var(--muted)">số lượng mua được với 2 triệu</T>
+        <T x={203} y={196.5} anchor="start" size={10.5} fill="var(--muted)">số lượng mua được với 2 triệu</T>
       </g>
     </Svg>
   )

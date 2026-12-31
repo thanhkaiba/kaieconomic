@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { compactVnd, vnd } from '../lib/format'
 import { useWidth } from './ui'
 
@@ -64,6 +64,24 @@ export function LineChart({ series, xLabel, reference, summary, xTitle }: Props)
 
   const xTickIdx = n <= 1 ? [0] : Array.from(new Set([0, Math.round((n - 1) / 2), n - 1]))
 
+  // Chiều rộng thật của ô chú thích, để giữ nó nằm trọn trong biểu đồ.
+  const tip = useRef<HTMLDivElement>(null)
+  const [tipW, setTipW] = useState(180)
+  useLayoutEffect(() => {
+    const wNow = tip.current?.offsetWidth
+    if (wNow && wNow !== tipW) setTipW(wNow)
+  })
+
+  // Chạm ra ngoài biểu đồ thì ẩn ô chú thích.
+  useEffect(() => {
+    if (hover === null) return
+    const away = (e: PointerEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setHover(null)
+    }
+    document.addEventListener('pointerdown', away)
+    return () => document.removeEventListener('pointerdown', away)
+  }, [hover, ref])
+
   const onMove = (clientX: number, target: SVGElement) => {
     const box = target.getBoundingClientRect()
     const px = clientX - box.left - m.left
@@ -89,10 +107,11 @@ export function LineChart({ series, xLabel, reference, summary, xTitle }: Props)
           viewBox={`0 0 ${width} ${height}`}
           role="img"
           aria-label={summary}
-          onMouseMove={(e) => onMove(e.clientX, e.currentTarget)}
-          onMouseLeave={() => setHover(null)}
-          onTouchStart={(e) => onMove(e.touches[0].clientX, e.currentTarget)}
-          onTouchMove={(e) => onMove(e.touches[0].clientX, e.currentTarget)}
+          // Kéo ngang để dò số liệu, kéo dọc vẫn cuộn trang như thường.
+          style={{ touchAction: 'pan-y' }}
+          onPointerDown={(e) => onMove(e.clientX, e.currentTarget)}
+          onPointerMove={(e) => (e.pointerType === 'mouse' || e.buttons > 0) && onMove(e.clientX, e.currentTarget)}
+          onPointerLeave={(e) => e.pointerType === 'mouse' && setHover(null)}
         >
           {ticks.map((t) => (
             <g key={t}>
@@ -130,7 +149,13 @@ export function LineChart({ series, xLabel, reference, summary, xTitle }: Props)
                 strokeWidth={1.5}
                 strokeDasharray="6 4"
               />
-              <text x={m.left + 6} y={y(reference.value) - 6} textAnchor="start" style={{ fill: 'var(--ink)', fontWeight: 600 }}>
+              {/* Đặt giữa và viền nền quanh chữ, để không đè lên nhãn trục bên trái lẫn nhãn cuối đường bên phải. */}
+              <text
+                x={m.left + w * 0.58}
+                y={y(reference.value) - 6}
+                textAnchor="middle"
+                style={{ fill: 'var(--ink)', fontWeight: 600, paintOrder: 'stroke', stroke: 'var(--surface)', strokeWidth: 4, strokeLinejoin: 'round' }}
+              >
                 {reference.label}: {compactVnd(reference.value)}
               </text>
             </g>
@@ -166,9 +191,10 @@ export function LineChart({ series, xLabel, reference, summary, xTitle }: Props)
         </svg>
         {hover !== null && (
           <div
+            ref={tip}
             className="chart-tip"
             style={{
-              left: Math.max(90, Math.min(width - 90, x(hover))),
+              left: Math.max(tipW / 2 + 2, Math.min(width - tipW / 2 - 2, x(hover))),
               top: Math.max(64, Math.min(...series.map((s) => y(s.values[hover]))) - 10),
             }}
           >
@@ -176,12 +202,15 @@ export function LineChart({ series, xLabel, reference, summary, xTitle }: Props)
             {series.map((s) => (
               <div key={s.name} className="row" style={{ gap: 6 }}>
                 <i className="swatch" style={{ background: s.color }} />
-                {s.name}: <b>{vnd(s.values[hover])}</b>
+                {s.name}: <b>{compactVnd(s.values[hover])}</b>
               </div>
             ))}
           </div>
         )}
       </div>
+      <p className="small muted" style={{ marginTop: -4 }}>
+        Chạm hoặc kéo trên biểu đồ để xem số liệu từng mốc.
+      </p>
       <details className="data-table">
         <summary>Xem bảng số liệu</summary>
         <div className="table-wrap" style={{ maxHeight: 320, overflowY: 'auto' }}>

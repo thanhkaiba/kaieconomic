@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Check, ChevronLeft, Clock, Lightbulb, RotateCcw, TriangleAlert } from 'lucide-react'
 import { Quiz } from '../components/Quiz'
@@ -108,6 +108,13 @@ export function LessonPage() {
   const prev = allLessons[index - 1]
   const next = allLessons[index + 1]
   const done = state.completed[lesson.id]
+  const weak = result !== null && result < lesson.quiz.length - 1
+
+  // Có kết quả thì cuộn để điểm số nằm giữa màn hình, không bị thanh trên che.
+  const resultBox = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (result !== null) resultBox.current?.scrollIntoView({ block: 'center' })
+  }, [result])
   const tool = lesson.tool ? toolById[lesson.tool] : null
   const pos = module.lessons.findIndex((l) => l.id === lesson.id) + 1
 
@@ -187,7 +194,7 @@ export function LessonPage() {
         {result === null ? (
           <Quiz key={attempt} questions={lesson.quiz} onFinish={finish} />
         ) : (
-          <div className="stack fade-in" style={{ alignItems: 'center', textAlign: 'center' }}>
+          <div ref={resultBox} className="stack fade-in" style={{ alignItems: 'center', textAlign: 'center' }}>
             <div className="result-score">
               {result}/{lesson.quiz.length}
             </div>
@@ -198,11 +205,13 @@ export function LessonPage() {
                   ? 'Khá tốt. Xem lại phần giải thích của câu sai là ổn.'
                   : 'Bạn nên đọc lại bài một lượt rồi thử lại nhé.'}
             </p>
-            <span className="chip good">+{XP_PER_LESSON + Math.max(result, done?.score ?? 0) * XP_PER_CORRECT} điểm kinh nghiệm cho lần làm tốt nhất</span>
-            <div className="row wrap" style={{ justifyContent: 'center' }}>
+            <span className="chip good">+{XP_PER_LESSON + Math.max(result, done?.score ?? 0) * XP_PER_CORRECT} điểm thưởng cho lần làm tốt nhất</span>
+            {next && next.module.id !== module.id && <p className="small muted">Bạn đã đi hết chương này. Tiếp theo: {next.module.title}.</p>}
+            <div className="stack" style={{ gap: 10, alignSelf: 'stretch' }}>
+              {/* Làm chưa tốt thì nút chính là "Làm lại", khớp với lời khuyên phía trên. */}
               <button
                 type="button"
-                className="btn ghost"
+                className={`btn ${weak ? '' : 'ghost'}`}
                 onClick={() => {
                   setResult(null)
                   setAttempt((a) => a + 1)
@@ -211,11 +220,11 @@ export function LessonPage() {
                 <RotateCcw size={16} aria-hidden /> Làm lại
               </button>
               {next ? (
-                <Link to={lessonPath(next)} className="btn">
+                <Link to={lessonPath(next)} className={`btn ${weak ? 'ghost' : ''}`}>
                   Bài tiếp theo <ArrowRight size={16} aria-hidden />
                 </Link>
               ) : (
-                <Link to="/" className="btn">
+                <Link to="/" className={`btn ${weak ? 'ghost' : ''}`}>
                   Hoàn thành lộ trình <ArrowRight size={16} aria-hidden />
                 </Link>
               )}

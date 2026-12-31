@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
-import { MoneyField, NumField, ProgressBar, SegBar, Segmented, Status, Tile, type Tone } from '../components/ui'
+import { MoneyField, NumField, ProgressBar, ResultBar, SegBar, Segmented, Status, Tile, type Tone } from '../components/ui'
 import { lessonById, lessonPath } from '../data'
 import { loanAnnuity, loanEqualPrincipal, loanFlat, monthsToTarget } from '../lib/finance'
 import { compactVnd, duration, pct, vnd } from '../lib/format'
@@ -93,7 +93,7 @@ export function NganSach() {
                     </td>
                     <td className="num">{p.share}%</td>
                     <td className="num">
-                      <b>{vnd((income * p.share) / 100)}</b>
+                      <b>{compactVnd((income * p.share) / 100)}</b>
                     </td>
                   </tr>
                 ))}
@@ -106,16 +106,16 @@ export function NganSach() {
             <h2>Thực tế so với kế hoạch</h2>
             {rows.map((r) => (
               <div key={r.name} className="stack" style={{ gap: 6 }}>
-                <div className="spread">
+                <div className="stack" style={{ gap: 4, alignItems: 'flex-start' }}>
                   <span>
                     <b>{r.name}</b>: {vnd(r.actual)} / {vnd(r.limit)}
                   </span>
                   {r.over ? <Status tone="warn">Vượt {compactVnd(r.actual - r.limit)}</Status> : <Status tone="good">Trong hạn mức</Status>}
                 </div>
-                <ProgressBar value={r.actual / r.limit} label={`${r.name} so với hạn mức`} />
+                <ProgressBar value={r.actual / r.limit} label={`${r.name} so với hạn mức`} tone={r.over ? 'warn' : undefined} />
               </div>
             ))}
-            <div className="spread">
+            <div className="stack" style={{ gap: 4, alignItems: 'flex-start' }}>
               <span>
                 <b>Còn lại cho tương lai</b>: {vnd(actualSaving)} ({pct((actualSaving / income) * 100, 0)})
               </span>
@@ -149,6 +149,7 @@ export function QuyKhanCap() {
 
   return (
     <div className="tool-layout">
+      <ResultBar label="Quỹ khẩn cấp mục tiêu" value={compactVnd(target)} />
       <div className="card stack">
         <MoneyField label="Chi tiêu thiết yếu mỗi tháng" value={essential} onChange={setEssential} hint="Nhà ở, ăn uống, điện nước, đi lại, học phí, trả nợ." />
         <div className="field">
@@ -217,13 +218,14 @@ export function KhoanVay() {
   const ratio = income > 0 ? (r.firstPayment / income) * 100 : null
   const ratioTone: Tone = ratio === null ? 'good' : ratio <= 35 ? 'good' : ratio <= 40 ? 'warn' : 'bad'
   const names: Record<Method, string> = {
-    annuity: 'Dư nợ giảm dần, trả đều',
-    equal: 'Dư nợ giảm dần, gốc đều',
+    annuity: 'Trả đều',
+    equal: 'Gốc đều',
     flat: 'Lãi phẳng',
   }
 
   return (
     <div className="tool-layout">
+      <ResultBar label={method === 'equal' ? 'Tháng đầu tiên trả' : 'Mỗi tháng trả'} value={compactVnd(r.firstPayment)} />
       <div className="card stack">
         <MoneyField label="Số tiền vay" value={amount} onChange={setAmount} />
         <NumField label="Lãi suất công bố" value={rate} onChange={setRate} suffix="%/năm" min={0} max={40} step={0.5} />
@@ -291,8 +293,8 @@ export function KhoanVay() {
                 {(Object.keys(all) as Method[]).map((k) => (
                   <tr key={k}>
                     <td>{k === method ? <b>{names[k]}</b> : names[k]}</td>
-                    <td className="num">{vnd(all[k].firstPayment)}</td>
-                    <td className="num">{vnd(all[k].totalInterest)}</td>
+                    <td className="num">{compactVnd(all[k].firstPayment)}</td>
+                    <td className="num">{compactVnd(all[k].totalInterest)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -342,7 +344,9 @@ export function SucKhoe() {
       advice:
         savingRate >= 20
           ? `Mỗi tháng bạn dư ${compactVnd(flow)}. Hãy chắc rằng khoản này được chuyển đi tự động.`
-          : `Mỗi tháng bạn dư ${compactVnd(flow)}. Mốc nên hướng tới là 20% thu nhập, tức ${compactVnd(income * 0.2)}.`,
+          : flow < 0
+            ? `Mỗi tháng bạn đang thiếu ${compactVnd(-flow)}. Việc đầu tiên là đưa chi tiêu về dưới mức thu nhập.`
+            : `Mỗi tháng bạn dư ${compactVnd(flow)}. Mốc nên hướng tới là 20% thu nhập, tức ${compactVnd(income * 0.2)}.`,
       lesson: 'tra-cho-minh-truoc',
     },
     {
@@ -382,6 +386,7 @@ export function SucKhoe() {
 
   return (
     <div className="tool-layout">
+      <ResultBar label="Dòng tiền mỗi tháng" value={`${flow < 0 ? '−' : '+'}${compactVnd(Math.abs(flow))}`} />
       <div className="card stack">
         <h3>Mỗi tháng</h3>
         <MoneyField label="Thu nhập sau thuế" value={income} onChange={setIncome} />

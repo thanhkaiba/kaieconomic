@@ -89,6 +89,12 @@ export function Ponzi() {
         <T x={202} y={38} anchor="start" size={10.5} weight={700}>Kẻ tổ chức</T>
       </g>
 
+      {/* Dấu vết ở lại sau khi kẻ tổ chức biến mất, để khung hình cuối vẫn kể đủ câu chuyện. */}
+      <g className="fade" style={d(8.3)}>
+        <circle cx={180} cy={34} r={14} fill="none" stroke="var(--bad)" strokeWidth={1.5} strokeDasharray="3 3" />
+        <T x={202} y={38} anchor="start" size={10.5} weight={700} fill="var(--bad)">Ôm tiền bỏ trốn</T>
+      </g>
+
       {rows.map((r) => (
         <g key={r.y} className="collapse" style={d(6.4)}>
           {xs(r.n, r.gap).map((x, i) => (
@@ -99,7 +105,7 @@ export function Ponzi() {
           ))}
         </g>
       ))}
-      <T x={266} y={74} anchor="start" size={10} fill="var(--muted)" className="fade" style={d(1.6)}>được trả «lãi» thật</T>
+      <T x={266} y={74} anchor="start" size={11} fill="var(--muted)" className="fade" style={d(1.6)}>nhận «lãi» thật</T>
 
       <g className="hide-at" style={d(7.4)}>
         <g className="fade" style={d(4.2)}>
@@ -180,8 +186,8 @@ function IncomePanel({ x, title, spendEnd, verdict, tone, at }: { x: number; tit
       <T x={x + 150} y={top + 4} anchor="end" size={10.5} weight={600}>Thu nhập</T>
       <T x={x + 2} y={top + 97} anchor="start" size={10.5} weight={600}>Chi tiêu</T>
       <line x1={x} y1={152} x2={x + 150} y2={152} stroke="var(--axis)" />
-      <T x={x} y={166} anchor="start" size={9.5} fill="var(--muted)">Mới đi làm</T>
-      <T x={x + 150} y={166} anchor="end" size={9.5} fill="var(--muted)">10 năm sau</T>
+      <T x={x} y={166} anchor="start" size={10.5} fill="var(--muted)">Mới đi làm</T>
+      <T x={x + 150} y={166} anchor="end" size={10.5} fill="var(--muted)">10 năm sau</T>
       <T x={x + 75} y={188} size={11.5} weight={700} fill={tone} className="fade" style={d(at + 1.8)}>{verdict}</T>
     </g>
   )
@@ -226,15 +232,15 @@ export function LenNui() {
       ))}
       <g className="fade" style={d(1.2)}>
         <T x={100} y={176} anchor="start" weight={700} size={11.5}>Ngắn hạn</T>
-        <T x={100} y={190} anchor="start" size={10}>dưới 2 năm: tiết kiệm</T>
+        <T x={100} y={190} anchor="start" size={11}>dưới 2 năm: tiết kiệm</T>
       </g>
       <g className="fade" style={d(2.2)}>
         <T x={168} y={66} anchor="end" weight={700} size={11.5}>Trung hạn</T>
-        <T x={168} y={80} anchor="end" size={10}>2–7 năm: thêm quỹ trái phiếu</T>
+        <T x={168} y={80} anchor="end" size={11}>2–7 năm: thêm quỹ trái phiếu</T>
       </g>
       <g className="fade" style={d(3.2)}>
         <T x={278} y={18} anchor="end" weight={700} size={11.5}>Dài hạn</T>
-        <T x={278} y={32} anchor="end" size={10}>trên 7 năm: quỹ cổ phiếu là chính</T>
+        <T x={278} y={32} anchor="end" size={11}>trên 7 năm: quỹ cổ phiếu là chính</T>
       </g>
     </Svg>
   )
@@ -254,16 +260,16 @@ export function CayTien() {
       <T x={150} y={26} anchor="start" weight={700} size={11.5}>Quả hái mỗi năm so với chi tiêu</T>
       <rect x={150} y={38} width={194} height={18} rx={9} fill="var(--brand-soft)" />
       <rect x={150} y={38} width={194} height={18} rx={9} fill="var(--brand)" className="grow-x" style={{ ...d(0.5, 4.2), animationTimingFunction: 'linear' }} />
-      <T x={150} y={72} anchor="start" size={10} fill="var(--muted)">0%</T>
-      <T x={247} y={72} size={10} fill="var(--muted)">50%</T>
-      <T x={344} y={72} anchor="end" size={10} fill="var(--muted)">100%</T>
+      <T x={150} y={72} anchor="start" size={11} fill="var(--muted)">0%</T>
+      <T x={247} y={72} size={11} fill="var(--muted)">50%</T>
+      <T x={344} y={72} anchor="end" size={11} fill="var(--muted)">100%</T>
       <g className="pop" style={d(4.8)}>
         <I icon={Flag} x={344} y={26} s={18} className="c-bad" sw={2.2} />
       </g>
       <T x={150} y={104} anchor="start" weight={700} size={13} fill="var(--good)" className="fade" style={d(4.9)}>Đủ 100%: tự do tài chính</T>
       <T x={150} y={128} anchor="start" size={10.5}>Vườn cây ≈ 25 lần chi tiêu một năm</T>
       <T x={150} y={144} anchor="start" size={10.5}>Quả hái mỗi năm ≈ 4% vườn cây</T>
-      <T x={150} y={170} anchor="start" size={10} fill="var(--muted)">Mốc tham khảo, không phải bảo đảm.</T>
+      <T x={150} y={170} anchor="start" size={11} fill="var(--muted)">Mốc tham khảo, không phải bảo đảm.</T>
     </Svg>
   )
 }
@@ -281,13 +287,13 @@ export function BacThang() {
             <path
               d={`M${x},184 V${top + 5} q0,-5 5,-5 h35 q5,0 5,5 V184 Z`}
               fill="var(--brand)"
-              opacity={0.45 + i * 0.09}
+              opacity={0.6 + i * 0.07}
               className="grow-y"
               style={d(0.2 + i * 0.45, 0.5)}
             />
             <g className="fade" style={d(0.5 + i * 0.45)}>
               <T x={x + 22.5} y={top + 16} weight={700} size={12} fill="var(--on-brand)">{i + 1}</T>
-              <T x={x + 45} y={top - 6} anchor="end" size={9.5} weight={600}>{s}</T>
+              <T x={x + 45} y={top - 6} anchor="end" size={10.5} weight={600}>{s}</T>
             </g>
           </g>
         )

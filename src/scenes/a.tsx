@@ -40,7 +40,7 @@ export function TraoDoi() {
       <Node icon={Soup} x={136} y={86} />
       <T x={136} y={122} size={10.5}>Chủ quán phở</T>
       <Arrow x1={64} y1={80} x2={112} y2={80} className="fade" style={d(0.5)} />
-      <T x={88} y={72} size={10} fill="var(--muted)" className="fade" style={d(0.5)}>cắt tóc nhé?</T>
+      <T x={88} y={72} size={11} fill="var(--muted)" className="fade" style={d(0.5)}>cắt tóc nhé?</T>
       <g className="pop" style={d(1.4)}>
         <circle cx={88} cy={97} r={9} fill="var(--tint-bad)" />
         <I icon={X} x={88} y={97} s={12} className="c-bad" sw={3} />
@@ -55,9 +55,9 @@ export function TraoDoi() {
       <Node icon={Scissors} x={275} y={62} r={17} />
       <Node icon={Soup} x={322} y={138} r={17} />
       <Node icon={Wheat} x={228} y={138} r={17} />
-      <T x={311} y={96} size={10} anchor="start" fill="var(--muted)">mua phở</T>
-      <T x={239} y={96} size={10} anchor="end" fill="var(--muted)">cắt tóc</T>
-      <T x={275} y={152} size={10} fill="var(--muted)">mua rau</T>
+      <T x={311} y={96} size={11} anchor="start" fill="var(--muted)">mua phở</T>
+      <T x={239} y={96} size={11} anchor="end" fill="var(--muted)">cắt tóc</T>
+      <T x={275} y={152} size={11} fill="var(--muted)">mua rau</T>
       <T x={322} y={172} size={10.5}>Quán phở</T>
       <T x={228} y={172} size={10.5}>Nông dân</T>
       <g className="coin-tri">
@@ -203,9 +203,9 @@ export function CungCau() {
         {pan(left, c.demand, User, 'c-brand')}
         {pan(right, c.supply, Box, 'c-gold')}
         <T x={70} y={176} weight={600}>Cầu</T>
-        <T x={70} y={191} size={10} fill="var(--muted)">người muốn mua</T>
+        <T x={70} y={191} size={11} fill="var(--muted)">người muốn mua</T>
         <T x={290} y={176} weight={600}>Cung</T>
-        <T x={290} y={191} size={10} fill="var(--muted)">hàng để bán</T>
+        <T x={290} y={191} size={11} fill="var(--muted)">hàng để bán</T>
         <g key={price} className="pop">
           <rect x={140} y={146} width={80} height={30} rx={15} fill="var(--surface)" stroke="var(--line-strong)" />
           <I icon={price === 'up' ? ArrowUp : price === 'down' ? ArrowDown : Minus} x={156} y={161} s={14} sw={2.6} />
@@ -366,9 +366,9 @@ export function TaiSan() {
           <line x1={72} y1={y} x2={156} y2={102} stroke="var(--line-strong)" strokeDasharray="3 4" />
           <line x1={204} y1={102} x2={288} y2={y} stroke="var(--line-strong)" strokeDasharray="3 4" />
           <Node icon={assets[i].icon} x={56} y={y} r={15} iconClass="c-good" />
-          <T x={56} y={y + 27} size={10}>{assets[i].t}</T>
+          <T x={56} y={y + 27} size={11}>{assets[i].t}</T>
           <Node icon={liabilities[i].icon} x={304} y={y} r={15} iconClass="c-bad" />
-          <T x={304} y={y + 27} size={10}>{liabilities[i].t}</T>
+          <T x={304} y={y + 27} size={11}>{liabilities[i].t}</T>
           <Coin className="fly" style={fly(74, y, 154, 102, i * 0.8)} />
           <Coin className="fly" style={fly(206, 102, 286, y, 0.4 + i * 0.8)} />
         </g>
@@ -441,9 +441,9 @@ export function ThuNhap() {
       <Coin className="fly" style={fly(268, 92, 268, 126, 1.4, 2)} />
 
       <T x={92} y={150} weight={700} size={12}>Thu nhập chủ động</T>
-      <T x={92} y={166} size={10} fill="var(--muted)">Ngừng làm là ngừng có tiền</T>
+      <T x={92} y={166} size={11} fill="var(--muted)">Ngừng làm là ngừng có tiền</T>
       <T x={268} y={150} weight={700} size={12}>Thu nhập thụ động</T>
-      <T x={268} y={166} size={10} fill="var(--muted)">Tài sản vẫn sinh tiền khi bạn ngủ</T>
+      <T x={268} y={166} size={11} fill="var(--muted)">Tài sản vẫn sinh tiền khi bạn ngủ</T>
     </Svg>
   )
 }

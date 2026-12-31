@@ -27,6 +27,8 @@ export function Quiz({ questions, onFinish }: { questions: Question[]; onFinish:
   const [index, setIndex] = useState(0)
   const [picked, setPicked] = useState<number | null>(null)
   const [score, setScore] = useState(0)
+  /** Kết quả từng câu đã trả lời, để tô màu các vạch tiến độ. */
+  const [marks, setMarks] = useState<boolean[]>([])
 
   // Sang câu mới thì đưa tiêu điểm bàn phím về câu hỏi, để người dùng bàn phím không bị văng khỏi phần kiểm tra.
   const heading = useRef<HTMLHeadingElement>(null)
@@ -35,6 +37,14 @@ export function Quiz({ questions, onFinish }: { questions: Question[]; onFinish:
     if (first.current) first.current = false
     else heading.current?.focus()
   }, [index])
+
+  // Trả lời xong thì cuộn để thấy phần giải thích và nút sang câu kế, không bắt người dùng tự kéo xuống.
+  const feedback = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (picked === null) return
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    feedback.current?.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' })
+  }, [picked])
 
   const { q, order } = items[index]
   const answered = picked !== null
@@ -45,6 +55,7 @@ export function Quiz({ questions, onFinish }: { questions: Question[]; onFinish:
     setPicked(original)
     buzz(original === q.answer ? 15 : [30, 60, 30])
     if (original === q.answer) setScore((s) => s + 1)
+    setMarks((m) => [...m, original === q.answer])
   }
 
   const next = () => {
@@ -64,7 +75,7 @@ export function Quiz({ questions, onFinish }: { questions: Question[]; onFinish:
         </span>
         <div className="quiz-dots" aria-hidden>
           {items.map((_, i) => (
-            <span key={i} className={i <= index ? 'on' : ''} />
+            <span key={i} className={i < marks.length ? (marks[i] ? 'right' : 'miss') : i === index ? 'now' : ''} />
           ))}
         </div>
       </div>
@@ -83,6 +94,7 @@ export function Quiz({ questions, onFinish }: { questions: Question[]; onFinish:
           )
         })}
       </div>
+      <div ref={feedback} className="stack">
       {answered && (
         <div className={`callout ${picked === q.answer ? 'tip' : 'warn'} fade-in`} role="status">
           {picked === q.answer ? <Check size={18} aria-hidden /> : <X size={18} aria-hidden />}
@@ -95,6 +107,7 @@ export function Quiz({ questions, onFinish }: { questions: Question[]; onFinish:
         <button type="button" className="btn" disabled={!answered} onClick={next}>
           {last ? 'Xem kết quả' : 'Câu tiếp theo'} <ArrowRight size={16} aria-hidden />
         </button>
+      </div>
       </div>
     </div>
   )

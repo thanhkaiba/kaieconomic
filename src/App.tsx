@@ -59,8 +59,8 @@ function Shell() {
             KaiEconomic
           </Link>
           {!online && (
-            <span className="offline-pill" role="status">
-              <WifiOff size={13} aria-hidden /> Ngoại tuyến
+            <span className="offline-pill" role="status" aria-label="Ngoại tuyến">
+              <WifiOff size={14} aria-hidden /> <span>Ngoại tuyến</span>
             </span>
           )}
           <Link to="/nguon" className="icon-btn" aria-label="Nguồn tham khảo">
