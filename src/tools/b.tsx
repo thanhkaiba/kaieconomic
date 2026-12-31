@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { MoneyField, NumField, ProgressBar, ResultBar, SegBar, Segmented, Status, Tile, type Tone } from '../components/ui'
@@ -46,7 +46,7 @@ export function NganSach() {
       <div className="card stack">
         <MoneyField label="Thu nhập mỗi tháng (sau thuế)" value={income} onChange={setIncome} />
         <div className="field">
-          <label>Cách chia</label>
+          <span className="field-label">Cách chia</span>
           <Segmented
             label="Cách chia ngân sách"
             value={preset}
@@ -83,19 +83,25 @@ export function NganSach() {
               </thead>
               <tbody>
                 {parts.map((p) => (
-                  <tr key={p.name}>
-                    <td>
-                      <div className="row" style={{ gap: 8 }}>
-                        <i className="swatch" style={{ background: p.color }} />
-                        <b>{p.name}</b>
-                      </div>
-                      <div className="small muted">{p.note}</div>
-                    </td>
-                    <td className="num">{p.share}%</td>
-                    <td className="num">
-                      <b>{compactVnd((income * p.share) / 100)}</b>
-                    </td>
-                  </tr>
+                  <Fragment key={p.name}>
+                    <tr className="with-note">
+                      <td>
+                        <div className="row" style={{ gap: 8 }}>
+                          <i className="swatch" style={{ background: p.color }} />
+                          <b>{p.name}</b>
+                        </div>
+                      </td>
+                      <td className="num">{p.share}%</td>
+                      <td className="num">
+                        <b>{compactVnd((income * p.share) / 100)}</b>
+                      </td>
+                    </tr>
+                    <tr className="note-row">
+                      <td colSpan={3} className="small muted">
+                        {p.note}
+                      </td>
+                    </tr>
+                  </Fragment>
                 ))}
               </tbody>
             </table>
@@ -153,7 +159,7 @@ export function QuyKhanCap() {
       <div className="card stack">
         <MoneyField label="Chi tiêu thiết yếu mỗi tháng" value={essential} onChange={setEssential} hint="Nhà ở, ăn uống, điện nước, đi lại, học phí, trả nợ." />
         <div className="field">
-          <label>Muốn dự phòng bao nhiêu tháng</label>
+          <span className="field-label">Muốn dự phòng bao nhiêu tháng</span>
           <Segmented
             label="Số tháng dự phòng"
             value={months}
@@ -231,7 +237,7 @@ export function KhoanVay() {
         <NumField label="Lãi suất công bố" value={rate} onChange={setRate} suffix="%/năm" min={0} max={40} step={0.5} />
         <NumField label="Thời hạn vay" value={months} onChange={setMonths} suffix="tháng" min={1} max={360} />
         <div className="field">
-          <label>Cách tính lãi</label>
+          <span className="field-label">Cách tính lãi</span>
           <Segmented
             label="Cách tính lãi"
             value={method}

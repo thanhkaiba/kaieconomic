@@ -448,6 +448,11 @@
   transition: transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 
+/* Hình chưa vào màn hình thì đứng yên chờ. */
+.scene-stage.paused * {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .scene *,
   .hero-art * {

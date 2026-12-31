@@ -185,7 +185,13 @@ export function NumField({
     const v = Number(text.trim().replace(',', '.'))
     if (text.trim() !== '' && Number.isFinite(v)) onChange(snap(v))
   }
-  const shown = Number.isFinite(value) ? String(value).replace('.', ',') : ''
+  const vi = (v: number) => String(v).replace('.', ',')
+  // "20%/năm" viết liền, "30 năm" có khoảng trắng.
+  const withUnit = (v: number) => (suffix.startsWith('%') ? `${vi(v)}${suffix}` : `${vi(v)} ${suffix}`)
+  const shown = Number.isFinite(value) ? vi(value) : ''
+  // Số đang gõ nằm ngoài khoảng cho phép: nói rõ app đang tính với số nào.
+  const typed = draft === null || draft.trim() === '' ? null : Number(draft.replace(',', '.'))
+  const outOfRange = typed !== null && Number.isFinite(typed) && (typed < min || typed > max)
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
@@ -218,6 +224,15 @@ export function NumField({
           onChange(Number(e.target.value))
         }}
       />
+      <div className="range-ends" aria-hidden>
+        <span>{vi(min)}</span>
+        <span>{withUnit(max)}</span>
+      </div>
+      {outOfRange && (
+        <span className="hint warn" role="status">
+          Chỉ nhận từ {vi(min)} đến {withUnit(max)}. Đang tính với {shown}.
+        </span>
+      )}
       {hint && <span className="hint">{hint}</span>}
     </div>
   )

@@ -1,4 +1,4 @@
-import { useState, type ComponentType } from 'react'
+import { useEffect, useRef, useState, type ComponentType } from 'react'
 import { RotateCcw } from 'lucide-react'
 import type { SceneId } from '../data/extras'
 import { BeNuoc, ChuKy, CungCau, LaiSuat, SucMua, TaiSan, TaiSanRong, ThuNhap, TraoDoi, TyGia } from './a'
@@ -44,10 +44,24 @@ const interactive = new Set<SceneId>(['lai-suat', 'cung-cau', 'don-bay'])
 
 export function Scene({ id, caption }: { id: SceneId; caption: string }) {
   const [run, setRun] = useState(0)
+  // Hoạt ảnh chờ tới khi hình hiện ra trong màn hình (và tạm dừng khi cuộn đi), để người xem không bỏ lỡ đoạn đầu.
+  const stage = useRef<HTMLDivElement>(null)
+  const [paused, setPaused] = useState(false)
+  useEffect(() => {
+    const el = stage.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    // Trừ đi phần bị thanh trên và thanh tab che; hình hiện được từ 60% trở lên thì chạy.
+    const io = new IntersectionObserver(([entry]) => setPaused(entry.intersectionRatio < 0.6), {
+      rootMargin: '-57px 0px -66px 0px',
+      threshold: [0, 0.6, 1],
+    })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
   const Body = registry[id]
   return (
     <figure className="scene">
-      <div className="scene-stage">
+      <div ref={stage} className={`scene-stage ${paused ? 'paused' : ''}`}>
         <Body key={run} />
       </div>
       <figcaption>

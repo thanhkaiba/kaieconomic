@@ -29,7 +29,7 @@
 
   /* Màu chuỗi dữ liệu cho biểu đồ (thứ tự cố định) */
   --s1: #257de0;
-  --s2: #f47230;
+  --s2: #e0621f;
   --s3: #00b894;
   --s4: #f2a600;
   --s5: #ee7fac;
@@ -222,6 +222,44 @@ textarea {
   place-items: center;
   flex: none;
 }
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex: none;
+}
+/* Màn hình rất hẹp (320px): thu gọn để thanh trên vẫn vừa khi có thêm dấu ngoại tuyến. */
+@media (max-width: 350px) {
+  .topbar-inner {
+    gap: 6px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .pill-btn {
+    padding: 0 11px;
+  }
+  /* Đang ngoại tuyến thì nút Nguồn chỉ còn biểu tượng, nhường chỗ cho dấu báo. */
+  .topbar-inner:has(.offline-pill) .pill-btn span {
+    display: none;
+  }
+  .topbar-inner:has(.offline-pill) .pill-btn {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+.pill-btn:active {
+  background: var(--surface-2);
+  transform: scale(0.96);
+}
 .icon-btn:active {
   background: var(--surface-2);
   transform: scale(0.94);
@@ -259,6 +297,10 @@ textarea {
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--line);
   padding: 6px max(6px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+}
+/* Bàn phím ảo đang mở: nhường chỗ cho nội dung. */
+.kb-open .tabbar {
+  display: none;
 }
 .tabbar a {
   white-space: nowrap;
@@ -917,9 +959,31 @@ th.num {
   flex-direction: column;
   gap: 6px;
 }
-.field label {
+.field label,
+.field .field-label {
   font-size: 0.88rem;
   font-weight: 500;
+}
+.field .hint.warn {
+  color: var(--warn);
+  font-weight: 500;
+}
+/* Hai đầu thanh trượt: giá trị nhỏ nhất và lớn nhất. */
+.range-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -10px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+/* Hàng ghi chú nằm trọn chiều ngang bên dưới hàng số liệu. */
+tr.with-note td {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+tr.note-row td {
+  padding-top: 0;
 }
 .field .hint {
   font-size: 0.78rem;

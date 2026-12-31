@@ -44,7 +44,36 @@ function ScrollToTop() {
   return null
 }
 
+/**
+ * Bàn phím ảo mở làm vùng nhìn thấp hẳn đi: khi đó ẩn thanh tab để nhường chỗ cho nội dung.
+ * Dựa vào chiều cao vùng nhìn chứ không dựa vào ô đang được chọn, vì trên Android đóng bàn phím
+ * bằng nút Back không làm ô nhập mất tiêu điểm.
+ */
+function useKeyboardAware() {
+  useEffect(() => {
+    const vv = window.visualViewport
+    if (!vv) return
+    let width = vv.width
+    let full = vv.height
+    const update = () => {
+      // Xoay máy: chiều cao đầy đủ thay đổi, tính lại từ đầu.
+      if (Math.abs(vv.width - width) > 1) {
+        width = vv.width
+        full = vv.height
+      }
+      full = Math.max(full, vv.height)
+      document.documentElement.classList.toggle('kb-open', full - vv.height > 150)
+    }
+    vv.addEventListener('resize', update)
+    return () => {
+      vv.removeEventListener('resize', update)
+      document.documentElement.classList.remove('kb-open')
+    }
+  }, [])
+}
+
 function Shell() {
+  useKeyboardAware()
   const { dark, toggle } = useTheme()
   const { online } = useInstall()
   const { pathname } = useLocation()
@@ -63,8 +92,8 @@ function Shell() {
               <WifiOff size={14} aria-hidden /> <span>Ngoại tuyến</span>
             </span>
           )}
-          <Link to="/nguon" className="icon-btn" aria-label="Nguồn tham khảo">
-            <Library size={18} aria-hidden />
+          <Link to="/nguon" className="pill-btn" aria-label="Nguồn tham khảo">
+            <Library size={17} aria-hidden /> <span>Nguồn</span>
           </Link>
           <button type="button" className="icon-btn" onClick={toggle} aria-label={dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}>
             {dark ? <Sun size={18} aria-hidden /> : <Moon size={18} aria-hidden />}
