@@ -259,7 +259,7 @@ export const m3: Module = {
           t: 'list',
           items: [
             '**Lãi phẳng** — lãi tính trên số tiền vay ban đầu suốt cả kỳ hạn, dù bạn đã trả bớt gốc. Quảng cáo "chỉ 1%/tháng" nghe rẻ, nhưng quy ra lãi thực tế là khoảng 21–22%/năm.',
-            '**Thẻ tín dụng** — trả đủ và đúng hạn thì miễn lãi. Nhưng chỉ trả mức tối thiểu thì phần còn lại chịu lãi rất cao, thường 25–35%/năm hoặc hơn.',
+            '**Thẻ tín dụng** — trả đủ và đúng hạn thì miễn lãi. Nhưng nếu chỉ trả mức tối thiểu hoặc trả thiếu, bạn thường mất luôn ưu đãi miễn lãi: lãi được tính trên các giao dịch kể từ ngày quẹt thẻ, ở mức khoảng 20–40%/năm tuỳ ngân hàng. Rút tiền mặt bằng thẻ bị tính phí và lãi ngay.',
             '**"Trả góp 0%"** — có thể kèm phí hồ sơ, phí bảo hiểm khoản vay, hoặc giá bán đã bị đẩy lên. Hãy so tổng số tiền phải trả với giá mua thẳng.',
           ],
         },
@@ -348,7 +348,7 @@ export const m3: Module = {
         },
         {
           t: 'warn',
-          text: 'Bảo hiểm là để **bảo vệ**, không phải để làm giàu. Với hợp đồng nhân thọ dài hạn, hãy đọc kỹ quyền lợi, điều khoản loại trừ và các loại phí. Huỷ hợp đồng trong những năm đầu thường mất phần lớn số tiền đã đóng. Bạn có 21 ngày cân nhắc sau khi nhận hợp đồng để đổi ý.',
+          text: 'Bảo hiểm là để **bảo vệ**, không phải để làm giàu. Với hợp đồng nhân thọ dài hạn, hãy đọc kỹ quyền lợi, điều khoản loại trừ và các loại phí. Huỷ hợp đồng trong những năm đầu thường mất phần lớn số tiền đã đóng. Theo Luật Kinh doanh bảo hiểm, bạn có 21 ngày cân nhắc sau khi nhận hợp đồng để đổi ý; hãy đối chiếu điều khoản này trong hợp đồng của bạn.',
         },
         {
           t: 'tip',

@@ -24,7 +24,7 @@ export const sources: Source[] = [
     title: 'Principles of Economics',
     viTitle: 'Kinh tế học vi mô / Kinh tế học vĩ mô',
     year: '1997',
-    note: 'Giáo trình kinh tế học nhập môn phổ biến nhất thế giới: chức năng của tiền, cung cầu, GDP, lạm phát, lãi suất, tỷ giá.',
+    note: 'Một trong những giáo trình kinh tế học nhập môn phổ biến nhất thế giới: chức năng của tiền, cung cầu, GDP, lạm phát, lãi suất, tỷ giá.',
   },
   {
     id: 'dalio',
@@ -93,7 +93,7 @@ export const sources: Source[] = [
     title: 'The Intelligent Investor',
     viTitle: 'Nhà đầu tư thông minh',
     year: '1949',
-    note: 'Phân biệt đầu tư với đầu cơ; hình ảnh thị trường ngắn hạn là "máy bỏ phiếu", dài hạn là "cái cân".',
+    note: 'Phân biệt đầu tư với đầu cơ, khái niệm biên an toàn. Hình ảnh thị trường ngắn hạn là "máy bỏ phiếu", dài hạn là "cái cân" là ý của Graham trong Security Analysis (1934), được Warren Buffett diễn đạt lại.',
   },
   {
     id: 'malkiel',
@@ -110,7 +110,7 @@ export const sources: Source[] = [
     author: 'John C. Bogle',
     title: 'The Little Book of Common Sense Investing',
     year: '2007',
-    note: 'Người sáng lập quỹ chỉ số đầu tiên giải thích tác động của phí lên lợi nhuận dài hạn.',
+    note: 'Người sáng lập quỹ chỉ số đầu tiên dành cho nhà đầu tư cá nhân (1976) giải thích tác động của phí lên lợi nhuận dài hạn.',
   },
   {
     id: 'kahneman',
@@ -135,7 +135,6 @@ export const sources: Source[] = [
     kind: 'book',
     author: 'Thomas J. Stanley & William D. Danko',
     title: 'The Millionaire Next Door',
-    viTitle: 'Người hàng xóm triệu phú',
     year: '1996',
     note: 'Khảo sát cho thấy người thật sự giàu thường sống dưới mức thu nhập của họ.',
   },
@@ -170,7 +169,7 @@ export const sources: Source[] = [
     author: 'Daniel Kahneman & Amos Tversky',
     title: 'Prospect Theory: An Analysis of Decision under Risk',
     year: 'Econometrica, 1979',
-    note: 'Nghiên cứu gốc về sợ mất mát: mất mát gây tác động tâm lý lớn hơn khoản được tương đương, khoảng gấp đôi.',
+    note: 'Nghiên cứu gốc về sợ mất mát: mất mát gây tác động tâm lý lớn hơn khoản được tương đương (các ước lượng về sau: khoảng gấp đôi).',
   },
   {
     id: 'markowitz',
@@ -208,10 +207,10 @@ export const sources: Source[] = [
   {
     id: 'gso',
     kind: 'data',
-    author: 'Tổng cục Thống kê',
+    author: 'Cục Thống kê, Bộ Tài chính (trước tháng 3/2025 là Tổng cục Thống kê)',
     title: 'Chỉ số giá tiêu dùng (CPI) và số liệu GDP Việt Nam',
     note: 'Nguồn chính thức về lạm phát và tăng trưởng kinh tế của Việt Nam.',
-    url: 'https://www.gso.gov.vn',
+    url: 'https://www.nso.gov.vn',
   },
   {
     id: 'sbv',
@@ -224,10 +223,10 @@ export const sources: Source[] = [
   {
     id: 'div',
     kind: 'data',
-    author: 'Thủ tướng Chính phủ',
-    title: 'Quyết định 32/2021/QĐ-TTg về hạn mức trả tiền bảo hiểm',
-    year: '2021',
-    note: 'Hạn mức bảo hiểm tiền gửi tối đa 125 triệu đồng cho một người tại một tổ chức tham gia bảo hiểm tiền gửi.',
+    author: 'Ngân hàng Nhà nước Việt Nam',
+    title: 'Thông tư 05/2026/TT-NHNN về hạn mức trả tiền bảo hiểm',
+    year: '2026',
+    note: 'Hạn mức bảo hiểm tiền gửi tối đa 350 triệu đồng (gồm gốc và lãi) cho một người tại một tổ chức tham gia bảo hiểm tiền gửi, áp dụng từ 13/7/2026, thay mức 125 triệu của Quyết định 32/2021/QĐ-TTg.',
     url: 'https://www.div.gov.vn',
   },
   {
@@ -249,10 +248,10 @@ export const sources: Source[] = [
   {
     id: 'tt111',
     kind: 'data',
-    author: 'Bộ Tài chính',
-    title: 'Thông tư 111/2013/TT-BTC hướng dẫn thuế thu nhập cá nhân',
-    year: '2013',
-    note: 'Thuế 0,1% trên giá trị mỗi lần chuyển nhượng chứng khoán của cá nhân.',
+    author: 'Quốc hội; Bộ Tài chính',
+    title: 'Luật Thuế thu nhập cá nhân số 109/2025/QH15 và Thông tư 111/2013/TT-BTC',
+    year: '2025',
+    note: 'Thuế 0,1% trên giá trị mỗi lần chuyển nhượng chứng khoán của cá nhân, theo Thông tư 111/2013/TT-BTC. Từ 1/7/2026 áp dụng Luật Thuế thu nhập cá nhân mới (109/2025/QH15); hãy kiểm tra văn bản hiện hành trước khi tính thuế.',
   },
   {
     id: 'luat-bh',

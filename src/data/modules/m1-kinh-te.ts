@@ -241,7 +241,7 @@ export const m1: Module = {
           items: [
             '**Cầu tăng, cung không đổi** → giá tăng. Vé máy bay dịp Tết: số ghế có hạn, người muốn về quê tăng vọt.',
             '**Cung tăng, cầu không đổi** → giá giảm. Nông sản được mùa: hàng nhiều, người mua vẫn vậy.',
-            '**Cung giảm đột ngột** → giá tăng. Đầu năm 2020, dịch tả lợn châu Phi làm đàn lợn giảm mạnh, giá thịt lợn tăng vọt.',
+            '**Cung giảm đột ngột** → giá tăng. Năm 2019, dịch tả lợn châu Phi làm đàn lợn giảm mạnh; từ cuối 2019 sang 2020 giá thịt lợn tăng vọt.',
           ],
         },
         { t: 'h', text: 'Quy luật này có ở khắp nơi' },
@@ -303,7 +303,7 @@ export const m1: Module = {
       blocks: [
         {
           t: 'p',
-          text: '**GDP** (tổng sản phẩm quốc nội) là tổng giá trị hàng hoá và dịch vụ một nước làm ra trong một năm. Có thể hình dung GDP là "tổng doanh thu" của cả đất nước. GDP tăng 6% nghĩa là năm nay cả nước làm ra nhiều hơn năm ngoái 6%.',
+          text: '**GDP** (tổng sản phẩm quốc nội) là tổng giá trị hàng hoá và dịch vụ một nước làm ra trong một năm. Có thể hình dung GDP là "tổng thu nhập" mà cả đất nước làm ra trong năm. GDP tăng 6% nghĩa là năm nay cả nước làm ra nhiều hơn năm ngoái 6%.',
         },
         { t: 'h', text: 'Bốn mùa của nền kinh tế' },
         {
@@ -325,7 +325,7 @@ export const m1: Module = {
           items: [
             'Lúc kinh tế tốt, dễ xin việc và tăng lương. Đây là lúc nên **tích luỹ**, không phải lúc vay thêm để tiêu.',
             'Lúc suy thoái, việc làm bấp bênh. Người có **quỹ khẩn cấp** ngủ ngon hơn hẳn.',
-            'Giá cổ phiếu, nhà đất thường giảm sâu khi suy thoái. Người có tiền nhàn rỗi và tầm nhìn dài hạn sẽ mua được giá tốt.',
+            'Giá cổ phiếu, nhà đất thường giảm sâu khi suy thoái. Người có tiền nhàn rỗi và tầm nhìn dài hạn có cơ hội mua được giá tốt hơn.',
           ],
         },
         {
@@ -399,7 +399,7 @@ export const m1: Module = {
         {
           t: 'example',
           title: 'Từ tỷ giá đến bữa cơm',
-          text: 'Việt Nam nhập phần lớn xăng dầu và trả bằng đô la. Đô la lên giá → xăng nhập đắt hơn → cước vận chuyển tăng → giá rau, thịt chở từ quê lên thành phố tăng theo. Bạn không cầm tờ đô la nào nhưng vẫn trả thêm tiền.',
+          text: 'Việt Nam phải nhập một phần xăng dầu thành phẩm và phần lớn dầu thô cho nhà máy lọc dầu, đều trả bằng đô la. Đô la lên giá → xăng dầu đắt hơn → cước vận chuyển tăng → giá rau, thịt chở từ quê lên thành phố tăng theo. Bạn không cầm tờ đô la nào nhưng vẫn trả thêm tiền.',
         },
         { t: 'h', text: 'Có nên tích trữ đô la?' },
         {

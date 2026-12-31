@@ -1,5 +1,6 @@
 // Cài app lên màn hình chính và theo dõi trạng thái mạng.
 import { useSyncExternalStore } from 'react'
+import { isNative as native } from './native'
 
 /** Sự kiện Chrome/Android phát ra khi trang đủ điều kiện cài đặt. */
 interface InstallPromptEvent extends Event {
@@ -27,6 +28,7 @@ function readDismissed(): boolean {
 
 function isStandalone(): boolean {
   return (
+    native ||
     window.matchMedia('(display-mode: standalone)').matches ||
     (navigator as Navigator & { standalone?: boolean }).standalone === true
   )
@@ -106,7 +108,8 @@ export function buzz(pattern: number | number[]): void {
 
 /** Đăng ký service worker để app mở được khi không có mạng. */
 export function registerServiceWorker(): void {
-  if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return
+  // App đóng gói đã có sẵn mọi tệp, không cần service worker.
+  if (native || !import.meta.env.PROD || !('serviceWorker' in navigator)) return
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {
       // Không đăng ký được (ví dụ mở bằng file://): app vẫn chạy, chỉ không có chế độ ngoại tuyến.

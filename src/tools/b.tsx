@@ -384,7 +384,7 @@ export function SucKhoe() {
       <div className="card stack">
         <h3>Mỗi tháng</h3>
         <MoneyField label="Thu nhập sau thuế" value={income} onChange={setIncome} />
-        <MoneyField label="Chi tiêu thiết yếu" value={essential} onChange={setEssential} />
+        <MoneyField label="Chi tiêu thiết yếu" value={essential} onChange={setEssential} hint="Không gồm tiền trả nợ (nhập riêng ở ô dưới)." />
         <MoneyField label="Chi tiêu mong muốn" value={wants} onChange={setWants} />
         <MoneyField label="Tiền trả nợ" value={debtPay} onChange={setDebtPay} />
         <h3 style={{ marginTop: 8 }}>Hiện có</h3>

@@ -117,7 +117,7 @@ export const m6: Module = {
         },
         {
           t: 'warn',
-          text: 'Quy tắc 4% dựa trên dữ liệu thị trường Mỹ và chỉ là **mốc tham khảo**, không phải lời bảo đảm. Ở Việt Nam, lạm phát và biến động thị trường khác đi, nên nhiều người chọn mức thận trọng hơn là 3–3,5% (tương đương 28–33 lần chi tiêu năm).',
+          text: 'Quy tắc 4% dựa trên dữ liệu thị trường Mỹ và chỉ là **mốc tham khảo**, không phải lời bảo đảm. Ở Việt Nam, lạm phát và biến động thị trường khác đi, nên nhiều người chọn mức thận trọng hơn là 3–3,5% (tương đương khoảng 29–33 lần chi tiêu năm).',
         },
         { t: 'h', text: 'Tỷ lệ tiết kiệm quyết định tốc độ' },
         {
@@ -136,7 +136,7 @@ export const m6: Module = {
         },
         {
           t: 'p',
-          text: 'Bảng trên giả định bắt đầu từ con số 0, lợi nhuận thực 5%/năm sau lạm phát và áp dụng quy tắc 4%. Con số thực tế của bạn sẽ khác, nhưng bài học không đổi: **mỗi 10% tiết kiệm thêm rút ngắn con đường đi nhiều năm**.',
+          text: 'Bảng trên do KaiEconomic tự tính, giả định bắt đầu từ con số 0, lợi nhuận thực 5%/năm sau lạm phát (ghép lãi theo năm) và áp dụng quy tắc 4%. Công cụ Tự do tài chính ghép lãi theo tháng nên cho kết quả sớm hơn khoảng nửa năm đến một năm. Con số thực tế của bạn sẽ khác, nhưng bài học không đổi: **mỗi 10% tiết kiệm thêm rút ngắn con đường đi nhiều năm**.',
         },
         {
           t: 'tip',
@@ -145,7 +145,7 @@ export const m6: Module = {
       ],
       takeaways: [
         'Tự do tài chính là khi thu nhập từ tài sản đủ trang trải chi tiêu.',
-        'Mốc tham khảo: số vốn bằng khoảng 25 lần chi tiêu một năm (thận trọng hơn: 28–33 lần).',
+        'Mốc tham khảo: số vốn bằng khoảng 25 lần chi tiêu một năm (thận trọng hơn: khoảng 29–33 lần).',
         'Tỷ lệ tiết kiệm là yếu tố quyết định bạn đến đích nhanh hay chậm.',
       ],
       quiz: [
@@ -193,7 +193,7 @@ export const m6: Module = {
             '**Bước 3 — Quỹ khẩn cấp khởi đầu.** Một tháng chi tiêu thiết yếu, để chặn việc phải vay nóng.',
             '**Bước 4 — Trả hết nợ lãi cao.** Thẻ tín dụng, vay tiêu dùng, trả góp. Dùng phương pháp tuyết lở hoặc quả cầu tuyết.',
             '**Bước 5 — Hoàn thiện quỹ khẩn cấp và bảo hiểm.** Đủ 3–6 tháng chi tiêu, có bảo hiểm y tế và bảo hiểm phù hợp cho người trụ cột.',
-            '**Bước 6 — Đầu tư định kỳ dài hạn.** Mỗi tháng mua quỹ chỉ số hoặc quỹ mở theo tỷ lệ phân bổ đã chọn. Tự động hoá.',
+            '**Bước 6 — Đầu tư định kỳ dài hạn.** Mỗi tháng mua quỹ ETF hoặc quỹ mở theo tỷ lệ phân bổ đã chọn. Tự động hoá.',
             '**Bước 7 — Xem lại mỗi năm.** Tính lại tài sản ròng, tái cân bằng danh mục, tăng mức góp khi thu nhập tăng.',
           ],
         },
@@ -205,7 +205,7 @@ export const m6: Module = {
         {
           t: 'example',
           title: 'Một năm của Hà',
-          text: 'Hà 27 tuổi, lương 16 triệu, nợ thẻ tín dụng 18 triệu, không có tiết kiệm. Tháng 1: ghi chép chi tiêu, phát hiện 3 triệu mỗi tháng cho đặt đồ ăn và các gói đăng ký. Tháng 2–3: để dành 8 triệu làm quỹ khởi đầu. Tháng 4–8: dồn 3,8 triệu mỗi tháng, trả sạch nợ thẻ cả gốc lẫn lãi. Tháng 9–12: tiếp tục xây quỹ khẩn cấp và bắt đầu mua chứng chỉ quỹ 1 triệu mỗi tháng. Cuối năm Hà chưa giàu, nhưng đã **hết nợ, có đệm an toàn và có thói quen**. Mọi thứ về sau được xây trên nền đó.',
+          text: 'Hà 27 tuổi, lương 16 triệu, nợ thẻ tín dụng 18 triệu, không có tiết kiệm. Tháng 1: ghi chép chi tiêu, phát hiện 3 triệu mỗi tháng cho đặt đồ ăn và các gói đăng ký. Tháng 2–3: để dành 8 triệu làm quỹ khởi đầu, vẫn trả khoản tối thiểu của thẻ. Tháng 4–8: dồn 4 triệu mỗi tháng, trả sạch nợ thẻ cả gốc lẫn lãi. Tháng 9–12: tiếp tục xây quỹ khẩn cấp và bắt đầu mua chứng chỉ quỹ 1 triệu mỗi tháng. Cuối năm Hà chưa giàu, nhưng đã **hết nợ, có đệm an toàn và có thói quen**. Mọi thứ về sau được xây trên nền đó.',
         },
         { t: 'h', text: 'Năm điều đáng nhớ nhất' },
         {

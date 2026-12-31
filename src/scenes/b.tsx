@@ -214,8 +214,8 @@ export function RuiRo() {
   const pts = [
     { x: 58, y: 152, t: 'Tiết kiệm', amp: 0.5, ly: -12 },
     { x: 102, y: 138, t: 'Trái phiếu', amp: 1.5, ly: 21 },
-    { x: 148, y: 118, t: 'Vàng', amp: 4, ly: -15 },
-    { x: 196, y: 104, t: 'Bất động sản', amp: 3, ly: 23 },
+    { x: 148, y: 104, t: 'Bất động sản', amp: 3, ly: -15 },
+    { x: 196, y: 118, t: 'Vàng', amp: 4, ly: 23 },
     { x: 240, y: 80, t: 'Quỹ cổ phiếu', amp: 6, ly: -17 },
     { x: 286, y: 62, t: 'Cổ phiếu lẻ', amp: 9, ly: 28 },
   ]

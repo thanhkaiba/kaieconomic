@@ -24,7 +24,7 @@ export const extras: Record<string, LessonExtra> = {
   },
   'lam-phat': {
     scene: 'suc-mua',
-    caption: 'Cùng 100.000 đồng, mỗi năm mua được ít bát phở hơn. Minh hoạ với lạm phát 4%/năm và giá khởi điểm 20.000 đồng một bát.',
+    caption: 'Cùng 250.000 đồng, mỗi năm mua được ít bát phở hơn. Minh hoạ với lạm phát 4%/năm và giá khởi điểm 50.000 đồng một bát.',
     sources: ['mankiw', 'gso'],
   },
   'lai-suat': {
@@ -105,7 +105,7 @@ export const extras: Record<string, LessonExtra> = {
   'tiet-kiem-trai-phieu': {
     scene: 'giay-no',
     caption: 'Bạn đưa tiền gốc, nhận lãi định kỳ và nhận lại gốc khi đến hạn, nếu người vay còn khả năng trả.',
-    sources: ['div', 'sbv'],
+    sources: ['div', 'sbv', 'ssc'],
   },
   'co-phieu': {
     scene: 'co-phan',

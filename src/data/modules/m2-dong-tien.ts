@@ -46,7 +46,7 @@ export const m2: Module = {
         },
         {
           t: 'tip',
-          text: 'Phần lớn mọi người đoán sai chi tiêu của chính mình 20–30%. Những khoản nhỏ lặp lại (cà phê, phí giao hàng, gói đăng ký tự gia hạn) thường là thủ phạm.',
+          text: 'Nhiều người ước lượng chi tiêu của mình thấp hơn thực tế khá xa. Những khoản nhỏ lặp lại (cà phê, phí giao hàng, gói đăng ký tự gia hạn) thường là thủ phạm.',
         },
       ],
       takeaways: [
@@ -64,7 +64,7 @@ export const m2: Module = {
             'Thu 80 triệu, chi 85 triệu mỗi tháng',
           ],
           answer: 1,
-          explain: 'Chỉ người thứ hai có dòng tiền dương (+2 triệu mỗi tháng). Những người còn lại đang hoà vốn hoặc âm.',
+          explain: 'Chỉ người thu 12 triệu, chi 10 triệu có dòng tiền dương (+2 triệu mỗi tháng). Những người còn lại đang hoà vốn hoặc âm.',
         },
         {
           q: 'Dòng tiền cá nhân hằng tháng được tính thế nào?',
@@ -105,7 +105,7 @@ export const m2: Module = {
           head: ['Tài sản (sinh tiền)', 'Tiêu sản (tốn tiền)'],
           rows: [
             ['Tiền gửi tiết kiệm có lãi', 'Xe máy, ô tô để đi lại (xăng, bảo dưỡng, mất giá)'],
-            ['Cổ phiếu, chứng chỉ quỹ', 'Điện thoại đời mới mua trả góp'],
+            ['Cổ phiếu, chứng chỉ quỹ (phần góp vốn vào một quỹ đầu tư)', 'Điện thoại đời mới mua trả góp'],
             ['Căn nhà cho thuê có lãi', 'Đồ hiệu, đồ điện tử'],
             ['Kỹ năng giúp bạn tăng thu nhập', 'Khoản vay tiêu dùng'],
           ],
@@ -192,7 +192,7 @@ export const m2: Module = {
           t: 'list',
           items: [
             'Nó cho thấy **sự thật**: một người đi xe sang, ở nhà đẹp vẫn có thể có tài sản ròng âm nếu tất cả đều là đi vay.',
-            'Nó là **thước đo tiến bộ**: thu nhập có thể dậm chân, nhưng nếu tài sản ròng tăng đều mỗi năm thì bạn đang đi đúng hướng.',
+            'Nó là **thước đo tiến bộ**: thu nhập có thể giậm chân, nhưng nếu tài sản ròng tăng đều mỗi năm thì bạn đang đi đúng hướng.',
             'Nó giúp bạn nhìn ra mình đang quá nặng ở đâu, ví dụ 95% tài sản nằm trong một mảnh đất.',
           ],
         },
@@ -274,7 +274,7 @@ export const m2: Module = {
         {
           t: 'example',
           title: 'Con đường thực tế',
-          text: 'Lan 26 tuổi, lương 15 triệu. Mỗi tháng Lan trích 3 triệu mua chứng chỉ quỹ. Năm đầu, khoản "thụ động" chẳng đáng là bao. Nhưng sau 20 năm đều đặn với lợi nhuận trung bình 9%/năm, Lan có khoảng 2 tỷ, và riêng phần sinh lời mỗi năm đã ngang với lương cả năm của Lan lúc mới bắt đầu.',
+          text: 'Lan 26 tuổi, lương 15 triệu. Mỗi tháng Lan trích 3 triệu mua chứng chỉ quỹ. Năm đầu, khoản "thụ động" chẳng đáng là bao. Nhưng sau 20 năm đều đặn với lợi nhuận trung bình 9%/năm, Lan có khoảng 2 tỷ, và riêng phần sinh lời mỗi năm đã ngang với lương cả năm của Lan lúc mới bắt đầu. (9%/năm là giả định, không được bảo đảm. Tính theo sức mua hôm nay với lạm phát 4%/năm, 2 tỷ đó tương đương khoảng 900 triệu.)',
         },
         {
           t: 'tip',

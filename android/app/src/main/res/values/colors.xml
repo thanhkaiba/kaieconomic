@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Màu nền của app, trùng với biến bg trong src/styles.css -->
+    <color name="appBackground">#F5F2EA</color>
+    <color name="brand">#0F6B4F</color>
+</resources>

@@ -33,7 +33,7 @@ export function LaiKep() {
       <div className="card stack">
         <MoneyField label="Số tiền ban đầu" value={principal} onChange={setPrincipal} />
         <MoneyField label="Góp thêm mỗi tháng" value={monthly} onChange={setMonthly} />
-        <NumField label="Lợi nhuận kỳ vọng" value={rate} onChange={setRate} suffix="%/năm" min={0} max={20} step={0.5} hint="Tiết kiệm khoảng 4–6%. Quỹ cổ phiếu dài hạn có thể cao hơn nhưng không đều và không được bảo đảm." />
+        <NumField label="Lợi nhuận kỳ vọng" value={rate} onChange={setRate} suffix="%/năm" min={0} max={20} step={0.5} hint="Tiết kiệm ngân hàng thường khoảng 4–7%/năm tuỳ thời kỳ. Quỹ cổ phiếu dài hạn có thể cao hơn nhưng không đều và không được bảo đảm." />
         <NumField label="Thời gian" value={years} onChange={setYears} suffix="năm" min={1} max={40} />
         <NumField label="Lạm phát giả định" value={inflation} onChange={setInflation} suffix="%/năm" min={0} max={12} step={0.5} />
       </div>
@@ -88,7 +88,7 @@ export function LamPhat() {
     <div className="tool-layout">
       <div className="card stack">
         <MoneyField label="Số tiền hôm nay" value={amount} onChange={setAmount} />
-        <NumField label="Lạm phát trung bình" value={inflation} onChange={setInflation} suffix="%/năm" min={0} max={15} step={0.5} hint="Việt Nam những năm gần đây thường quanh mức 3–4%/năm." />
+        <NumField label="Lạm phát trung bình" value={inflation} onChange={setInflation} suffix="%/năm" min={0} max={15} step={0.5} hint="Việt Nam những năm gần đây thường quanh mức 3–4,5%/năm." />
         <NumField label="Sau bao nhiêu năm" value={years} onChange={setYears} suffix="năm" min={1} max={40} />
         <NumField label="Lãi suất tiết kiệm của bạn" value={saving} onChange={setSaving} suffix="%/năm" min={0} max={15} step={0.5} />
       </div>

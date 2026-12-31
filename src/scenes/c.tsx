@@ -190,7 +190,7 @@ function IncomePanel({ x, title, spendEnd, verdict, tone, at }: { x: number; tit
 export function LoiSong() {
   return (
     <Svg label="Hai biểu đồ thu nhập và chi tiêu trong 10 năm. Bên trái chi tiêu bám sát thu nhập nên khoản để dành không tăng. Bên phải chi tiêu tăng chậm hơn nên khoản để dành lớn dần.">
-      <IncomePanel x={16} title="Lương tăng, tiêu tăng theo" spendEnd={22} verdict="Để dành: vẫn dậm chân" tone="var(--bad)" at={0.2} />
+      <IncomePanel x={16} title="Lương tăng, tiêu tăng theo" spendEnd={22} verdict="Để dành: vẫn giậm chân" tone="var(--bad)" at={0.2} />
       <IncomePanel x={194} title="Chỉ tiêu thêm nửa phần tăng" spendEnd={51} verdict="Để dành: lớn dần" tone="var(--good)" at={2.2} />
     </Svg>
   )
@@ -263,7 +263,7 @@ export function CayTien() {
       <T x={150} y={104} anchor="start" weight={700} size={13} fill="var(--good)" className="fade" style={d(4.9)}>Đủ 100%: tự do tài chính</T>
       <T x={150} y={128} anchor="start" size={10.5}>Vườn cây ≈ 25 lần chi tiêu một năm</T>
       <T x={150} y={144} anchor="start" size={10.5}>Quả hái mỗi năm ≈ 4% vườn cây</T>
-      <T x={150} y={170} anchor="start" size={10} fill="var(--muted)">Hái quả, đừng chặt cây.</T>
+      <T x={150} y={170} anchor="start" size={10} fill="var(--muted)">Mốc tham khảo, không phải bảo đảm.</T>
     </Svg>
   )
 }

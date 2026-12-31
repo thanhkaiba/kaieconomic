@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { HashRouter, Link, NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { BookOpen, Calculator, GraduationCap, House, Library, Moon, RotateCcw, Sun, TrendingUp, WifiOff } from 'lucide-react'
+import { setSystemBars } from './lib/native'
 import { useInstall } from './lib/pwa'
 import { setTheme, useAppState } from './lib/store'
 import { LessonPage } from './pages/LessonPage'
@@ -30,6 +31,7 @@ function useTheme() {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
     // Thanh trạng thái của điện thoại ăn theo màu nền của app.
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#101211' : '#f5f2ea')
+    setSystemBars(dark)
   }, [dark])
   return { dark, toggle: () => setTheme(dark ? 'light' : 'dark') }
 }

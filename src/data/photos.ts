@@ -49,7 +49,7 @@ export const photos: Record<string, Photo[]> = {
       src: 'photos/pho-wall-1929.jpg',
       alt: 'Đám đông chật kín con phố trước toà nhà Sở giao dịch chứng khoán New York',
       caption:
-        'Đám đông tụ tập trước Sở giao dịch chứng khoán New York sau cú sụp đổ thị trường tháng 10 năm 1929, sự kiện thường được xem là mốc mở đầu cuộc Đại suy thoái.',
+        'Đám đông tụ tập trước Sở giao dịch chứng khoán New York sau cú sụp đổ thị trường tháng 10 năm 1929, sự kiện thường được xem là mốc mở đầu cuộc Đại khủng hoảng (1929–1933).',
       credit: 'Chính phủ Hoa Kỳ, qua Cơ quan An sinh Xã hội (SSA)',
       license: PD,
       sourceUrl: 'https://commons.wikimedia.org/wiki/File:Crowd_outside_nyse.jpg',
@@ -58,9 +58,9 @@ export const photos: Record<string, Photo[]> = {
   'tiet-kiem-trai-phieu': [
     {
       src: 'photos/dot-rut-tien-1931.jpg',
-      alt: 'Đám đông vây kín trước cửa ngân hàng American Union Bank',
+      alt: 'Đám đông tụ tập trước cửa ngân hàng American Union Bank',
       caption:
-        'Người gửi tiền vây quanh ngân hàng American Union Bank ở New York trong một đợt rút tiền hàng loạt đầu thời Đại suy thoái. Ngân hàng này ngừng hoạt động ngày 30/6/1931. Bảo hiểm tiền gửi ra đời sau những đợt hoảng loạn như vậy.',
+        'Người gửi tiền tụ tập trước ngân hàng American Union Bank ở New York đầu thời Đại khủng hoảng. Ngân hàng này ngừng hoạt động ngày 30/6/1931. Bảo hiểm tiền gửi ra đời sau những đợt đổ vỡ ngân hàng như vậy.',
       credit: 'Cục Lưu trữ Quốc gia Hoa Kỳ (National Archives)',
       license: PD,
       sourceUrl: 'https://commons.wikimedia.org/wiki/File:American_union_bank.gif',

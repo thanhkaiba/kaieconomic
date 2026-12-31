@@ -19,7 +19,7 @@ export const m5: Module = {
         { t: 'h', text: 'FOMO: sợ bị bỏ lỡ' },
         {
           t: 'p',
-          text: 'Thấy đồng nghiệp khoe lãi, hàng xóm lướt đất thắng lớn, bạn sốt ruột nhảy vào. Vấn đề là khi một cơ hội đã được **bàn tán khắp nơi**, phần lớn mức tăng đã xảy ra rồi. Người vào cuối thường là người "đổ vỏ".',
+          text: 'Thấy đồng nghiệp khoe lãi, hàng xóm lướt đất thắng lớn, bạn sốt ruột nhảy vào. Vấn đề là khi một cơ hội đã được **bàn tán khắp nơi**, thường phần lớn mức tăng đã xảy ra rồi. Người vào cuối thường là người "đổ vỏ".',
         },
         { t: 'h', text: 'Sợ mất mát' },
         {
@@ -140,7 +140,7 @@ export const m5: Module = {
         {
           t: 'list',
           items: [
-            'Kiểm tra giấy phép trên trang của **Uỷ ban Chứng khoán Nhà nước** hoặc **Ngân hàng Nhà nước**.',
+            'Kiểm tra giấy phép trên trang của **Uỷ ban Chứng khoán Nhà nước**, **Ngân hàng Nhà nước** hoặc **Bộ Tài chính** (với sàn tài sản mã hoá).',
             '**Không bao giờ** đọc mã OTP hay mật khẩu cho bất kỳ ai, kể cả người tự xưng là nhân viên ngân hàng.',
             'Không hiểu nó kiếm tiền từ đâu thì **không bỏ tiền vào**.',
             'Hỏi ý kiến một người tỉnh táo **không liên quan** trước khi chuyển khoản lớn.',
@@ -225,7 +225,7 @@ export const m5: Module = {
         {
           t: 'example',
           title: 'Cùng một thị trường, hai kết cục',
-          text: 'Thị trường giảm 40% rồi ba năm sau hồi phục hoàn toàn. Người không vay chỉ cần chờ, và hoà vốn. Người vay gấp đôi vốn thì đã bị bán giải chấp ở đáy, mất phần lớn tiền và **không còn gì để hưởng nhịp hồi phục**.',
+          text: 'Thị trường giảm 40% rồi ba năm sau hồi phục hoàn toàn. Người không vay chỉ cần chờ, và hoà vốn. Người vay thêm bằng đúng số vốn của mình (đầu tư gấp đôi) thì đã bị bán giải chấp ở đáy, mất phần lớn tiền và **không còn gì để hưởng nhịp hồi phục**.',
         },
         { t: 'h', text: 'Vậy vay mua nhà thì sao?' },
         {
@@ -272,7 +272,7 @@ export const m5: Module = {
       id: 'lam-phat-loi-song',
       title: 'Lạm phát lối sống: lương tăng mà vẫn hết tiền',
       minutes: 4,
-      summary: 'Thu nhập gấp đôi sau năm năm, sao tài khoản cuối tháng vẫn về số không?',
+      summary: 'Thu nhập tăng hơn gấp đôi sau năm năm, sao tài khoản cuối tháng vẫn về số không?',
       blocks: [
         {
           t: 'p',

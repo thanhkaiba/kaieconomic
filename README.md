@@ -26,6 +26,21 @@ App cần được đặt trên một địa chỉ HTTPS (xem phần "Chạy th�
 
 Từ lần mở thứ hai, app chạy được cả khi không có mạng. Khi có bản mới, app tự cập nhật ở lần mở kế tiếp có mạng.
 
+## Bản Android (APK)
+
+Thư mục `android/` là dự án Android tạo bằng Capacitor: bọc bản build trong `dist/` vào một WebView, mọi tệp nằm sẵn trong APK
+nên app chạy không cần mạng. Cần JDK 21 và Android SDK (platform 36, build-tools 36), biến môi trường `ANDROID_HOME` trỏ tới SDK.
+
+```bash
+npm install
+npm run apk        # build web, đồng bộ sang android/, tạo APK
+# Kết quả: android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+Đây là bản "debug", ký bằng khoá tạm của máy build: cài trực tiếp lên máy Android được (cần cho phép cài từ nguồn ngoài),
+nhưng chưa dùng để đưa lên Google Play. Muốn phát hành chính thức cần tạo khoá ký riêng và build bản release.
+Bản Android yêu cầu Android 7.0 trở lên; nút Back lùi một trang, ở trang chủ thì thu app về nền.
+
 ## Chạy thử
 
 Cần Node.js 20.19 trở lên (hoặc 22.12 trở lên).
@@ -57,9 +72,11 @@ src/
     finance.ts    Công thức tài chính (có kiểm thử trong finance.test.ts)
     store.ts      Lưu tiến độ vào localStorage
     pwa.ts        Cài app, trạng thái mạng, đăng ký service worker
+    native.ts     Phần riêng cho bản Android: nút Back, màu thanh trạng thái
   sw.template.js  Khuôn mẫu service worker; vite.config.ts điền danh sách tệp lúc build
   components/     Biểu đồ, câu hỏi, thành phần giao diện
   pages/          Các trang
+android/          Dự án Android (Capacitor); cấu hình ở capacitor.config.ts
 public/
   manifest.webmanifest   Khai báo app (tên, biểu tượng, màu, lối tắt)
   icons/                 Biểu tượng app

@@ -21,9 +21,13 @@ export const m4: Module = {
           t: 'table',
           head: ['100 triệu, lãi 8%/năm', 'Sau 10 năm', 'Sau 20 năm', 'Sau 30 năm'],
           rows: [
-            ['Lãi đơn (rút lãi ra tiêu)', '180 triệu', '260 triệu', '340 triệu'],
+            ['Lãi đơn (lãi không nhập gốc; tính cả gốc và lãi đã nhận)', '180 triệu', '260 triệu', '340 triệu'],
             ['Lãi kép (để lãi nhập gốc)', '216 triệu', '466 triệu', '**1 tỷ 006 triệu**'],
           ],
+        },
+        {
+          t: 'p',
+          text: 'Bảng này ghép lãi mỗi năm một lần cho dễ tính. Công cụ Lãi kép ghép lãi hằng tháng nên cho số cao hơn một chút: 222 triệu, 493 triệu và 1 tỷ 094 triệu.',
         },
         {
           t: 'p',
@@ -32,8 +36,8 @@ export const m4: Module = {
         { t: 'h', text: 'Bắt đầu sớm quan trọng hơn góp nhiều' },
         {
           t: 'example',
-          title: 'Câu chuyện của An và Bình',
-          text: '**An** góp 2 triệu/tháng từ năm 25 đến 35 tuổi rồi dừng hẳn, để nguyên đó đến năm 60 tuổi. Tổng tiền bỏ ra: 240 triệu. **Bình** bắt đầu muộn hơn, góp 2 triệu/tháng từ 35 đến 60 tuổi. Tổng tiền bỏ ra: 600 triệu. Với lợi nhuận 8%/năm, ở tuổi 60 An có khoảng **2,7 tỷ**, còn Bình có khoảng **1,9 tỷ**. An bỏ ra chưa đến một nửa nhưng nhận về nhiều hơn, chỉ vì đi trước 10 năm.',
+          title: 'Câu chuyện của Mai và Nam',
+          text: '**Mai** góp 2 triệu/tháng từ năm 25 đến 35 tuổi rồi dừng hẳn, để nguyên đó đến năm 60 tuổi. Tổng tiền bỏ ra: 240 triệu. **Nam** bắt đầu muộn hơn, góp 2 triệu/tháng từ 35 đến 60 tuổi. Tổng tiền bỏ ra: 600 triệu. Với lợi nhuận 8%/năm, ở tuổi 60 Mai có khoảng **2,7 tỷ**, còn Nam có khoảng **1,9 tỷ**. Mai bỏ ra chưa đến một nửa nhưng nhận về nhiều hơn, chỉ vì đi trước 10 năm. (8%/năm là con số giả định để minh hoạ, không phải mức được bảo đảm.)',
         },
         { t: 'h', text: 'Quy tắc 72' },
         {
@@ -69,12 +73,12 @@ export const m4: Module = {
           explain: 'Với lãi kép, tiền lãi nhập vào gốc và tiếp tục sinh lãi, tạo ra tăng trưởng ngày càng nhanh.',
         },
         {
-          q: 'Trong ví dụ An và Bình, vì sao An góp ít tiền hơn mà cuối cùng lại có nhiều hơn?',
+          q: 'Mai góp 2 triệu/tháng từ 25 đến 35 tuổi rồi dừng; Nam góp 2 triệu/tháng từ 35 đến 60 tuổi. Cùng lợi nhuận 8%/năm, vì sao ở tuổi 60 Mai lại có nhiều hơn?',
           options: [
-            'An chọn được kênh đầu tư lãi cao hơn',
-            'An bắt đầu sớm hơn nên tiền có thêm 10 năm sinh lãi kép',
-            'An góp số tiền lớn hơn mỗi tháng',
-            'An may mắn hơn',
+            'Mai chọn được kênh đầu tư lãi cao hơn',
+            'Mai bắt đầu sớm hơn nên tiền có thêm 10 năm sinh lãi kép',
+            'Mai góp số tiền lớn hơn mỗi tháng',
+            'Mai may mắn hơn',
           ],
           answer: 1,
           explain: 'Cả hai có cùng mức lợi nhuận và cùng mức góp hằng tháng. Khác biệt duy nhất là thời gian tiền được ở trong thị trường.',
@@ -108,8 +112,8 @@ export const m4: Module = {
         {
           t: 'list',
           items: [
-            '**Rủi ro biến động** — giá lên xuống trong ngắn hạn. Khó chịu nhưng không gây mất tiền nếu bạn không phải bán.',
-            '**Rủi ro mất vốn vĩnh viễn** — công ty phá sản, bị lừa đảo, vay đòn bẩy rồi cháy tài khoản. Đây mới là thứ đáng sợ.',
+            '**Rủi ro biến động** — giá lên xuống trong ngắn hạn. Với một danh mục đa dạng, phần lớn các đợt giảm rồi sẽ hồi phục nếu bạn không buộc phải bán, nhưng có thể mất nhiều năm; một cổ phiếu riêng lẻ thì có thể không bao giờ hồi phục.',
+            '**Rủi ro mất vốn vĩnh viễn** — công ty phá sản, bị lừa đảo, vay tiền để đầu tư rồi mất sạch vốn. Đây mới là thứ đáng sợ.',
             '**Rủi ro lạm phát** — chỉ giữ tiền mặt cho "an toàn" và mất dần sức mua.',
             '**Rủi ro thanh khoản** — cần tiền gấp mà không bán được, hoặc phải bán rẻ.',
           ],
@@ -131,7 +135,7 @@ export const m4: Module = {
       ],
       takeaways: [
         'Lợi nhuận kỳ vọng cao luôn đi kèm rủi ro cao.',
-        'Biến động giá là tạm thời, mất vốn vĩnh viễn mới là rủi ro lớn nhất.',
+        'Biến động giá của một danh mục đa dạng thường là tạm thời; mất vốn vĩnh viễn mới là rủi ro lớn nhất.',
         'Chọn kênh theo thời gian bạn có thể để yên khoản tiền đó.',
       ],
       quiz: [
@@ -195,7 +199,7 @@ export const m4: Module = {
         },
         {
           t: 'p',
-          text: 'Tiền gửi của cá nhân bằng đồng Việt Nam được bảo hiểm tiền gửi, hiện ở mức tối đa 125 triệu đồng cho mỗi người tại mỗi ngân hàng (mức này có thể được điều chỉnh theo thời gian).',
+          text: 'Tiền gửi của cá nhân bằng đồng Việt Nam được bảo hiểm tiền gửi, hiện ở mức tối đa 350 triệu đồng (gồm cả gốc và lãi) cho mỗi người tại mỗi ngân hàng, áp dụng từ 13/7/2026; trước đó là 125 triệu. Mức này có thể được điều chỉnh theo thời gian.',
         },
         { t: 'h', text: 'Trái phiếu' },
         {
@@ -211,7 +215,7 @@ export const m4: Module = {
         },
         {
           t: 'warn',
-          text: 'Trái phiếu doanh nghiệp **không phải là tiết kiệm** và **không được bảo hiểm tiền gửi**, kể cả khi bạn mua tại quầy ngân hàng. Ngân hàng thường chỉ là đơn vị phân phối. Nếu doanh nghiệp gặp khó khăn, bạn có thể bị chậm trả hoặc mất tiền. Nhiều nhà đầu tư cá nhân ở Việt Nam đã gặp đúng tình huống này vào năm 2022.',
+          text: 'Trái phiếu doanh nghiệp **không phải là tiết kiệm** và **không được bảo hiểm tiền gửi**, kể cả khi bạn mua tại quầy ngân hàng. Ngân hàng thường chỉ là đơn vị phân phối. Nếu doanh nghiệp gặp khó khăn, bạn có thể bị chậm trả hoặc mất tiền. Nhiều nhà đầu tư cá nhân ở Việt Nam đã gặp đúng tình huống này vào năm 2022. Trái phiếu doanh nghiệp phát hành riêng lẻ theo luật chỉ dành cho nhà đầu tư chứng khoán chuyên nghiệp; nếu ai mời bạn "góp vốn" hay "hợp tác đầu tư" để mua loại này, hãy tránh.',
         },
         {
           t: 'example',
@@ -286,7 +290,7 @@ export const m4: Module = {
         {
           t: 'list',
           items: [
-            'Có ba sàn: **HOSE** (lớn nhất), **HNX** và **UPCoM**. **VN-Index** là chỉ số đo biến động chung của sàn HOSE.',
+            'Từ 28/12/2026, toàn bộ cổ phiếu niêm yết giao dịch trên **HOSE**; cổ phiếu chưa niêm yết giao dịch trên **UPCoM** (do HNX vận hành). **VN-Index** là chỉ số đo biến động chung của các cổ phiếu niêm yết trên HOSE.',
             'Để giao dịch, bạn mở tài khoản tại một công ty chứng khoán được cấp phép. Mở trực tuyến, miễn phí.',
             'Giá mỗi ngày có **biên độ giới hạn** (ví dụ ±7% trên HOSE), nên cổ phiếu không thể tăng hay giảm quá mức đó trong một phiên.',
             'Chi phí gồm phí giao dịch trả cho công ty chứng khoán và thuế 0,1% trên giá trị mỗi lần bán.',
@@ -300,12 +304,12 @@ export const m4: Module = {
             ['Quan tâm đến', 'Doanh nghiệp làm ăn thế nào', 'Giá ngày mai lên hay xuống'],
             ['Thời gian nắm giữ', 'Nhiều năm', 'Vài ngày, vài tuần'],
             ['Nguồn lợi nhuận', 'Doanh nghiệp tăng trưởng', 'Người khác mua lại giá cao hơn'],
-            ['Kết quả với người không chuyên', 'Tốt nếu kiên nhẫn', 'Phần lớn thua lỗ'],
+            ['Kết quả với người không chuyên', 'Thường khả quan hơn nếu đa dạng hoá và kiên nhẫn, nhưng không được bảo đảm', 'Phần lớn thua lỗ'],
           ],
         },
         {
           t: 'warn',
-          text: 'Những thứ khiến người mới mất tiền nhanh nhất: mua theo "phím hàng" trong hội nhóm, dồn hết vào một mã, dùng tiền vay, và bán tháo khi thị trường hoảng loạn.',
+          text: 'Những thứ khiến người mới mất tiền nhanh nhất: mua theo lời mách mã cổ phiếu ("phím hàng") trong hội nhóm, dồn hết vào một mã, dùng tiền vay, và bán tháo khi thị trường hoảng loạn.',
         },
         {
           t: 'tip',
@@ -365,7 +369,7 @@ export const m4: Module = {
         },
         {
           t: 'table',
-          head: ['', 'Quỹ mở', 'Quỹ ETF'],
+          head: ['', 'Quỹ mở (đa số quản lý chủ động)', 'Quỹ ETF'],
           rows: [
             ['Cách hoạt động', 'Chuyên gia chủ động chọn cổ phiếu, trái phiếu', 'Mô phỏng theo một chỉ số, ví dụ VN30'],
             ['Mua bán', 'Qua công ty quản lý quỹ hoặc ứng dụng phân phối', 'Trên sàn chứng khoán như cổ phiếu'],
@@ -395,12 +399,12 @@ export const m4: Module = {
         },
         {
           t: 'warn',
-          text: 'Chứng chỉ quỹ vẫn lên xuống theo thị trường và **không cam kết lợi nhuận**. Quỹ cổ phiếu có thể giảm 20–30% trong một năm xấu. Chỉ dùng tiền bạn không cần đến trong ít nhất 5 năm.',
+          text: 'Chứng chỉ quỹ vẫn lên xuống theo thị trường và **không cam kết lợi nhuận**. Quỹ cổ phiếu có thể giảm 30% hoặc hơn trong một năm xấu (VN-Index giảm khoảng 33% năm 2022 và khoảng 66% năm 2008). Chỉ dùng tiền bạn không cần đến trong ít nhất 5 năm.',
         },
       ],
       takeaways: [
         'Quỹ gom tiền nhiều người để mua một danh mục đa dạng do chuyên gia quản lý.',
-        'ETF mô phỏng chỉ số, phí thấp. Quỹ mở được quản lý chủ động.',
+        'ETF mô phỏng chỉ số, phí thấp, mua bán trên sàn. Quỹ mở mua bán với công ty quản lý quỹ và đa số được quản lý chủ động.',
         'Hợp với người không chuyên: vốn nhỏ, đa dạng sẵn, dễ đầu tư định kỳ.',
       ],
       quiz: [
@@ -485,7 +489,7 @@ export const m4: Module = {
         {
           t: 'list',
           items: [
-            'Khung pháp lý còn mới và đang thay đổi ở nhiều nước, trong đó có Việt Nam.',
+            'Khung pháp lý còn mới và đang thay đổi. Việt Nam đang thí điểm thị trường tài sản mã hoá theo Nghị quyết 05/2025/NQ-CP: chỉ nên giao dịch qua tổ chức được Bộ Tài chính cấp phép và hãy kiểm tra danh sách này trước khi nạp tiền.',
             'Lừa đảo rất nhiều: sàn giả, đồng coin "rác", dự án bỏ trốn.',
             'Mất mật khẩu ví hoặc chuyển nhầm địa chỉ là mất hẳn, không ai hoàn lại.',
           ],
@@ -628,7 +632,7 @@ export const m4: Module = {
       blocks: [
         {
           t: 'p',
-          text: 'Câu hỏi làm người mới đau đầu nhất: "Bây giờ mua có bị đu đỉnh không?" Sự thật là **không ai đoán đúng đỉnh đáy một cách ổn định**, kể cả chuyên gia. May mắn là bạn không cần phải đoán.',
+          text: 'Câu hỏi làm người mới đau đầu nhất: "Bây giờ mua có đúng lúc giá cao nhất (đu đỉnh) không?" Sự thật là **không ai đoán đúng đỉnh đáy một cách ổn định**, kể cả chuyên gia. May mắn là bạn không cần phải đoán.',
         },
         { t: 'h', text: 'Đầu tư định kỳ (bình quân giá)' },
         {
@@ -648,7 +652,7 @@ export const m4: Module = {
         },
         {
           t: 'p',
-          text: 'Giá tháng 4 quay về đúng 20.000 đồng như tháng 1. Nhưng bạn có 485 chứng chỉ quỹ trị giá **9,7 triệu**, lãi 1,7 triệu, vì đã mua được nhiều hơn khi giá giảm. Giá mua trung bình của bạn chỉ khoảng 16.500 đồng.',
+          text: 'Giá tháng 4 quay về đúng 20.000 đồng như tháng 1. Nhưng bạn có 485 chứng chỉ quỹ trị giá **9,7 triệu**, lãi 1,7 triệu, vì đã mua được nhiều hơn khi giá giảm. Giá mua trung bình của bạn chỉ khoảng 16.500 đồng. Lưu ý: đầu tư định kỳ không bảo đảm có lãi. Nếu giá giảm rồi không hồi phục, bạn vẫn lỗ.',
         },
         { t: 'h', text: 'Vì sao cách này hiệu quả với người không chuyên?' },
         {
@@ -663,11 +667,11 @@ export const m4: Module = {
         { t: 'h', text: 'Tư duy dài hạn' },
         {
           t: 'p',
-          text: 'Thị trường sẽ có những năm giảm 20–30%. Điều đó không phải dấu hiệu bạn làm sai, mà là **cái giá phải trả** cho lợi nhuận cao hơn trong dài hạn. Người bán tháo lúc hoảng loạn biến một khoản lỗ tạm thời trên giấy thành khoản lỗ thật.',
+          text: 'Thị trường sẽ có những năm giảm 20–30%, thậm chí hơn. Điều đó không phải dấu hiệu bạn làm sai, mà là **cái giá phải trả** cho lợi nhuận cao hơn trong dài hạn. Người bán tháo lúc hoảng loạn biến một khoản lỗ tạm thời trên giấy thành khoản lỗ thật.',
         },
         {
           t: 'warn',
-          text: 'Đầu tư định kỳ chỉ hợp với tài sản **đa dạng và có giá trị thật**, như quỹ chỉ số hoặc quỹ mở uy tín. "Bình quân giá xuống" một cổ phiếu của công ty đang lụi tàn chỉ khiến bạn lỗ nặng thêm.',
+          text: 'Đầu tư định kỳ chỉ hợp với tài sản **đa dạng và có giá trị thật**, như quỹ ETF hoặc quỹ mở uy tín. "Bình quân giá xuống" một cổ phiếu của công ty đang lụi tàn chỉ khiến bạn lỗ nặng thêm.',
         },
       ],
       takeaways: [
@@ -688,7 +692,7 @@ export const m4: Module = {
           explain: 'Bạn đầu tư đều đặn cùng một số tiền. Giá thấp mua được nhiều, giá cao mua được ít.',
         },
         {
-          q: 'Bạn đang đầu tư định kỳ vào một quỹ chỉ số và thị trường giảm 20%. Phản ứng hợp lý là gì?',
+          q: 'Bạn đang đầu tư định kỳ vào một quỹ ETF và thị trường giảm 20%. Phản ứng hợp lý là gì?',
           options: [
             'Bán hết để cắt lỗ',
             'Dừng đầu tư, chờ thị trường lên lại rồi mới mua tiếp',

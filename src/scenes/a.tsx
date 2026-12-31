@@ -73,12 +73,12 @@ const whole = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 0 })
 export function SucMua() {
   const id = useId()
   const rows = [0, 10, 20, 30].map((years) => {
-    const price = 20_000 * Math.pow(1.04, years)
-    return { years, price, bowls: 100_000 / price }
+    const price = 50_000 * Math.pow(1.04, years)
+    return { years, price, bowls: 250_000 / price }
   })
   return (
-    <Svg label="Với lạm phát 4% mỗi năm, 100.000 đồng mua được 5 bát phở hôm nay, 3,4 bát sau 10 năm, 2,3 bát sau 20 năm và 1,5 bát sau 30 năm.">
-      <T x={12} y={20} anchor="start" weight={700} size={12}>Cầm 100.000 ₫ đi ăn phở</T>
+    <Svg label="Với lạm phát 4% mỗi năm, 250.000 đồng mua được 5 bát phở hôm nay, 3,4 bát sau 10 năm, 2,3 bát sau 20 năm và 1,5 bát sau 30 năm.">
+      <T x={12} y={20} anchor="start" weight={700} size={12}>Cầm 250.000 ₫ đi ăn phở</T>
       <T x={348} y={20} anchor="end" size={10.5} fill="var(--muted)">lạm phát 4%/năm</T>
       {rows.map((r, i) => {
         const y = 52 + i * 40
