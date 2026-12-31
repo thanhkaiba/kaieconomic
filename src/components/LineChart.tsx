@@ -37,9 +37,11 @@ function niceStep(max: number): number {
  */
 export function LineChart({ series, xLabel, reference, summary, xTitle }: Props) {
   const [ref, width] = useWidth<HTMLDivElement>()
-  const [hover, setHover] = useState<number | null>(null)
+  const [hoverRaw, setHover] = useState<number | null>(null)
 
   const n = series[0]?.values.length ?? 0
+  // Dữ liệu vừa ngắn lại (đổi số năm) thì điểm đang xem có thể không còn tồn tại.
+  const hover = hoverRaw !== null && hoverRaw < n ? hoverRaw : null
   const height = Math.round(Math.min(300, Math.max(200, width * 0.5)))
   const m = { top: 14, right: 78, bottom: 26, left: 6 }
   const w = width - m.left - m.right

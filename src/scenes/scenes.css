@@ -461,6 +461,19 @@
   .roll {
     display: none;
   }
+  /* Hoạt ảnh lặp không tự dừng ở trạng thái cuối: đặt sẵn trạng thái cần thấy. */
+  .level-down {
+    animation: none !important;
+    transform: scaleY(0.18);
+  }
+  .level-up {
+    animation: none !important;
+    transform: scaleY(0.78);
+  }
+  .coin-tri {
+    animation: none !important;
+    transform: translate(275px, 62px);
+  }
 }
 
 /* ---- Thành phần HTML đi kèm hình ---- */

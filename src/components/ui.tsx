@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { AlertTriangle, CircleCheck, CircleX } from 'lucide-react'
 import { num } from '../lib/format'
 
@@ -69,6 +69,16 @@ export function Tile({ label, value, note }: { label: string; value: ReactNode; 
   )
 }
 
+/** Vị trí con trỏ ngay sau chữ số thứ `k` trong chuỗi đã có dấu chấm phân cách. */
+function caretAfterDigits(text: string, k: number): number {
+  if (k <= 0) return 0
+  let seen = 0
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] >= '0' && text[i] <= '9' && ++seen === k) return i + 1
+  }
+  return text.length
+}
+
 /** Ô nhập số tiền, tự thêm dấu chấm phân cách hàng nghìn. */
 export function MoneyField({
   label,
@@ -82,19 +92,48 @@ export function MoneyField({
   hint?: string
 }) {
   const id = useId()
+  const input = useRef<HTMLInputElement>(null)
+  // Số chữ số nằm bên trái con trỏ sau lần gõ gần nhất, để đặt lại con trỏ sau khi chèn dấu chấm.
+  const caret = useRef<number | null>(null)
+  const [, bump] = useState(0)
+  const shown = value === 0 ? '' : num(value)
+
+  useLayoutEffect(() => {
+    const el = input.current
+    if (caret.current === null || !el || document.activeElement !== el) return
+    const pos = caretAfterDigits(el.value, caret.current)
+    el.setSelectionRange(pos, pos)
+    caret.current = null
+  })
+
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
       <div className="input-wrap">
         <input
           id={id}
+          ref={input}
           inputMode="numeric"
           autoComplete="off"
-          value={value === 0 ? '' : num(value)}
+          value={shown}
           placeholder="0"
           onChange={(e) => {
-            const digits = e.target.value.replace(/\D/g, '').slice(0, 14)
-            onChange(digits ? Number(digits) : 0)
+            const raw = e.target.value
+            const at = e.target.selectionStart ?? raw.length
+            let digits = raw.replace(/\D/g, '')
+            let before = raw.slice(0, at).replace(/\D/g, '').length
+            // Xoá lùi đúng vào dấu chấm: số chữ số không đổi, nên xoá chữ số đứng trước con trỏ.
+            if (digits === shown.replace(/\D/g, '') && raw.length < shown.length && before > 0) {
+              digits = digits.slice(0, before - 1) + digits.slice(before)
+              before -= 1
+            }
+            digits = digits.slice(0, 14)
+            const next = digits ? Number(digits) : 0
+            // Số 0 ở đầu bị bỏ khi định dạng lại, nên con trỏ cũng lùi theo.
+            const dropped = digits.length - (next === 0 ? 0 : String(next).length)
+            caret.current = Math.max(0, before - dropped)
+            onChange(next)
+            bump((n) => n + 1)
           }}
         />
         <span className="suffix">₫</span>
@@ -104,7 +143,7 @@ export function MoneyField({
   )
 }
 
-/** Ô nhập số có thanh trượt (lãi suất, số năm...). */
+/** Ô nhập số có thanh trượt (lãi suất, số năm...). Nhận cả dấu phẩy lẫn dấu chấm thập phân. */
 export function NumField({
   label,
   value,
@@ -125,20 +164,34 @@ export function NumField({
   hint?: string
 }) {
   const id = useId()
-  const clamp = (v: number) => Math.max(min, Math.min(max, v))
+  // Chữ đang gõ dở (ví dụ ô trống hoặc "7,"): giữ nguyên trên màn hình, chỉ ghi nhận khi là số hợp lệ.
+  const [draft, setDraft] = useState<string | null>(null)
+  const decimals = (String(step).split('.')[1] ?? '').length
+  const snap = (v: number) => {
+    const stepped = Number((Math.round(v / step) * step).toFixed(decimals))
+    return Math.max(min, Math.min(max, stepped))
+  }
+  const commit = (text: string) => {
+    const v = Number(text.trim().replace(',', '.'))
+    if (text.trim() !== '' && Number.isFinite(v)) onChange(snap(v))
+  }
+  const shown = Number.isFinite(value) ? String(value).replace('.', ',') : ''
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
       <div className="input-wrap">
         <input
           id={id}
-          type="number"
-          inputMode="decimal"
-          min={min}
-          max={max}
-          step={step}
-          value={Number.isFinite(value) ? value : ''}
-          onChange={(e) => onChange(e.target.value === '' ? min : clamp(Number(e.target.value)))}
+          type="text"
+          inputMode={decimals === 0 ? 'numeric' : 'decimal'}
+          autoComplete="off"
+          value={draft ?? shown}
+          onChange={(e) => {
+            const text = e.target.value.replace(/[^\d.,]/g, '').slice(0, 8)
+            setDraft(text)
+            commit(text)
+          }}
+          onBlur={() => setDraft(null)}
         />
         <span className="suffix">{suffix}</span>
       </div>
@@ -149,7 +202,10 @@ export function NumField({
         step={step}
         value={value}
         aria-label={label}
-        onChange={(e) => onChange(Number(e.target.value))}
+        onChange={(e) => {
+          setDraft(null)
+          onChange(Number(e.target.value))
+        }}
       />
       {hint && <span className="hint">{hint}</span>}
     </div>

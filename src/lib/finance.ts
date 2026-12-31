@@ -166,6 +166,7 @@ export function monthsToTarget(
   if (current >= target) return 0
   const r = annualRatePct / 100 / 12
   if (monthly <= 0 && (r <= 0 || current <= 0)) return Infinity
+  if (r <= 0) return Math.ceil((target - current) / monthly)
   let value = current
   for (let m = 1; m <= 1200; m++) {
     value = value * (1 + r) + monthly

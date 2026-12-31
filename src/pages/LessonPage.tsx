@@ -198,7 +198,7 @@ export function LessonPage() {
                   ? 'Khá tốt. Xem lại phần giải thích của câu sai là ổn.'
                   : 'Bạn nên đọc lại bài một lượt rồi thử lại nhé.'}
             </p>
-            <span className="chip good">+{XP_PER_LESSON + result * XP_PER_CORRECT} điểm kinh nghiệm cho lần làm tốt nhất</span>
+            <span className="chip good">+{XP_PER_LESSON + Math.max(result, done?.score ?? 0) * XP_PER_CORRECT} điểm kinh nghiệm cho lần làm tốt nhất</span>
             <div className="row wrap" style={{ justifyContent: 'center' }}>
               <button
                 type="button"

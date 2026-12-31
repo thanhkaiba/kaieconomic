@@ -109,6 +109,11 @@ describe('mục tiêu', () => {
     expect(monthsToTarget(20, 0, 0, 10)).toBe(0)
     expect(monthsToTarget(0, 0, 5, 10)).toBe(Infinity)
   })
+
+  it('không có lãi thì vẫn tính được thời gian dài hơn 100 năm', () => {
+    // 100 triệu, mỗi tháng 50.000 đồng: 2.000 tháng chứ không phải "không bao giờ"
+    expect(monthsToTarget(0, 50_000, 0, 100_000_000)).toBe(2000)
+  })
 })
 
 describe('tự do tài chính', () => {

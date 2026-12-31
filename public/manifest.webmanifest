@@ -4,7 +4,6 @@
   "description": "Học kinh tế, dòng tiền, quản lý tiền và đầu tư bằng hình minh hoạ động, ví dụ đời thường và công cụ tính.",
   "lang": "vi",
   "dir": "ltr",
-  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

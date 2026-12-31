@@ -270,7 +270,7 @@ export function KhoanVay() {
           <div className="tiles">
             <Tile label="Tổng tiền lãi" value={compactVnd(r.totalInterest)} />
             <Tile label="Tổng phải trả" value={compactVnd(r.totalPaid)} />
-            {method === 'flat' && <Tile label="Lãi suất thực tế" value={`${pct(flat.effectiveRatePct)}/năm`} note={`không phải ${pct(rate)} như công bố`} />}
+            {method === 'flat' && rate > 0 && <Tile label="Lãi suất thực tế" value={`${pct(flat.effectiveRatePct)}/năm`} note={`không phải ${pct(rate)} như công bố`} />}
           </div>
           {method === 'flat' && rate > 0 && (
             <Status tone="bad">Lãi phẳng {pct(rate)} tương đương {pct(flat.effectiveRatePct)}/năm theo dư nợ giảm dần</Status>
@@ -326,8 +326,9 @@ export function SucKhoe() {
   const [debts, setDebts] = useState(60_000_000)
 
   const flow = income - essential - wants - debtPay
-  const savingRate = income > 0 ? (flow / income) * 100 : 0
-  const debtRatio = income > 0 ? (debtPay / income) * 100 : 0
+  // Không có thu nhập mà vẫn chi hoặc trả nợ: coi như vượt mọi ngưỡng (hiển thị "—").
+  const savingRate = income > 0 ? (flow / income) * 100 : flow < 0 ? -Infinity : 0
+  const debtRatio = income > 0 ? (debtPay / income) * 100 : debtPay > 0 ? Infinity : 0
   const monthsCovered = essential + debtPay > 0 ? cash / (essential + debtPay) : 0
   const net = assets - debts
   const one = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 })

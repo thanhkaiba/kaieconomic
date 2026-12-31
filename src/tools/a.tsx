@@ -200,8 +200,8 @@ export function TuDoTaiChinh() {
             <div className="muted small">bằng {dec(100 / withdraw)} lần chi tiêu một năm, tính theo giá hôm nay</div>
           </div>
           <div className="tiles">
-            <Tile label="Thời gian để tới đích" value={reachable ? duration(months) : 'Trên 100 năm'} />
-            <Tile label="Đã đi được" value={pct(progress, 1)} note="của quãng đường" />
+            <Tile label="Thời gian để tới đích" value={goal <= 0 ? '—' : reachable ? duration(months) : 'Trên 100 năm'} />
+            <Tile label="Đã đi được" value={goal <= 0 ? '—' : pct(progress, 1)} note="của quãng đường" />
             <Tile label="Khi tới đích, mỗi tháng rút được" value={compactVnd(expense)} note="theo sức mua hôm nay" />
           </div>
           {!reachable && <Status tone="warn">Với mức góp hiện tại bạn chưa tới được đích. Thử tăng mức góp hoặc giảm chi tiêu.</Status>}

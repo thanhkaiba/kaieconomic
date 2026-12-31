@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, Check, X } from 'lucide-react'
 import type { Question } from '../data/types'
 import { buzz } from '../lib/pwa'
@@ -27,6 +27,14 @@ export function Quiz({ questions, onFinish }: { questions: Question[]; onFinish:
   const [index, setIndex] = useState(0)
   const [picked, setPicked] = useState<number | null>(null)
   const [score, setScore] = useState(0)
+
+  // Sang câu mới thì đưa tiêu điểm bàn phím về câu hỏi, để người dùng bàn phím không bị văng khỏi phần kiểm tra.
+  const heading = useRef<HTMLHeadingElement>(null)
+  const first = useRef(true)
+  useEffect(() => {
+    if (first.current) first.current = false
+    else heading.current?.focus()
+  }, [index])
 
   const { q, order } = items[index]
   const answered = picked !== null
@@ -60,7 +68,7 @@ export function Quiz({ questions, onFinish }: { questions: Question[]; onFinish:
           ))}
         </div>
       </div>
-      <h3 style={{ fontSize: '1.1rem', lineHeight: 1.45 }}>{q.q}</h3>
+      <h3 ref={heading} tabIndex={-1} style={{ fontSize: '1.1rem', lineHeight: 1.45, outline: 'none' }}>{q.q}</h3>
       <div className="stack" style={{ gap: 10 }}>
         {order.map((original, i) => {
           const isCorrect = original === q.answer
