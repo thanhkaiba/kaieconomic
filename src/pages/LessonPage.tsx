@@ -1,16 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, Check, ChevronLeft, Clock, Lightbulb, RotateCcw, TriangleAlert } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, ChevronLeft, Clock, Lightbulb, RotateCcw, Signpost, TriangleAlert } from 'lucide-react'
 import { Quiz } from '../components/Quiz'
 import { SourceItem } from '../components/Sources'
 import { Rich } from '../components/ui'
-import { allLessons, lessonById, lessonPath } from '../data'
+import { lessonById, lessonPath, questionKeys } from '../data'
+import { scenarioByModule } from '../data/scenarios'
 import { extras } from '../data/extras'
 import { photos } from '../data/photos'
 import { PhotoCredit } from '../components/Sources'
 import { sourceById } from '../data/sources'
 import type { Block } from '../data/types'
-import { XP_PER_CORRECT, XP_PER_LESSON, completeLesson, useAppState } from '../lib/store'
+import { XP_PER_CORRECT, XP_PER_LESSON, completeLesson, recordAnswer } from '../lib/store'
+import { ActionCard } from './more'
+import { useProgress } from './progress'
 import { Scene } from '../scenes'
 import { toolById } from '../tools/meta'
 
@@ -92,7 +95,7 @@ function BlockView({ b }: { b: Block }) {
 export function LessonPage() {
   const { lessonId = '' } = useParams()
   const ref = lessonById[lessonId]
-  const state = useAppState()
+  const { state, path } = useProgress()
   const [result, setResult] = useState<number | null>(null)
   const [attempt, setAttempt] = useState(0)
 
@@ -103,10 +106,14 @@ export function LessonPage() {
   }, [lessonId])
 
   if (!ref) return <Navigate to="/hoc" replace />
-  const { lesson, module, index } = ref
+  const { lesson, module } = ref
+  // Bài trước và bài sau đi theo lộ trình của người học (có thể đã sắp lại theo hồ sơ).
+  const index = path.findIndex((l) => l.lesson.id === lesson.id)
   const extra = extras[lesson.id]
-  const prev = allLessons[index - 1]
-  const next = allLessons[index + 1]
+  const prev = path[index - 1]
+  const next = path[index + 1]
+  // Hết chương thì mời chơi tình huống của chương đó.
+  const scenario = !next || next.module.id !== module.id ? scenarioByModule[module.id] : undefined
   const done = state.completed[lesson.id]
   const weak = result !== null && result < lesson.quiz.length - 1
 
@@ -192,7 +199,16 @@ export function LessonPage() {
       <section className="card stack" aria-labelledby="quiz-title">
         <h2 id="quiz-title">Kiểm tra nhanh</h2>
         {result === null ? (
-          <Quiz key={attempt} questions={lesson.quiz} onFinish={finish} />
+          <Quiz
+            key={attempt}
+            questions={lesson.quiz}
+            onFinish={finish}
+            onAnswer={(q, correct) => {
+              // Câu sai được ghi lại để trang Ôn tập hỏi lại sau.
+              const key = questionKeys.get(q)
+              if (key && !correct) recordAnswer(key, false)
+            }}
+          />
         ) : (
           <div ref={resultBox} className="stack fade-in" style={{ alignItems: 'center', textAlign: 'center' }}>
             <div className="result-score">
@@ -206,7 +222,7 @@ export function LessonPage() {
                   : 'Bạn nên đọc lại bài một lượt rồi thử lại nhé.'}
             </p>
             <span className="chip good">+{XP_PER_LESSON + Math.max(result, done?.score ?? 0) * XP_PER_CORRECT} điểm thưởng cho lần làm tốt nhất</span>
-            {next && next.module.id !== module.id && <p className="small muted">Bạn đã đi hết chương này. Tiếp theo: {next.module.title}.</p>}
+            {scenario && <p className="small muted">Bạn đã đi hết chương này. Thử áp dụng vào một tình huống trước khi sang chương mới.</p>}
             <div className="stack" style={{ gap: 10, alignSelf: 'stretch' }}>
               {/* Làm chưa tốt thì nút chính là "Làm lại", khớp với lời khuyên phía trên. */}
               <button
@@ -219,11 +235,16 @@ export function LessonPage() {
               >
                 <RotateCcw size={16} aria-hidden /> Làm lại
               </button>
-              {next ? (
-                <Link to={lessonPath(next)} className={`btn ${weak ? 'ghost' : ''}`}>
-                  Bài tiếp theo <ArrowRight size={16} aria-hidden />
+              {scenario && (
+                <Link to={`/tinh-huong/${scenario.id}`} className={`btn ${weak ? 'ghost' : ''}`}>
+                  <Signpost size={16} aria-hidden /> Tình huống: {scenario.title}
                 </Link>
-              ) : (
+              )}
+              {next ? (
+                <Link to={lessonPath(next)} className={`btn ${weak || scenario ? 'ghost' : ''}`}>
+                  {scenario ? `Sang chương: ${next.module.title}` : 'Bài tiếp theo'} <ArrowRight size={16} aria-hidden />
+                </Link>
+              ) : scenario ? null : (
                 <Link to="/" className={`btn ${weak ? 'ghost' : ''}`}>
                   Hoàn thành lộ trình <ArrowRight size={16} aria-hidden />
                 </Link>
@@ -232,6 +253,8 @@ export function LessonPage() {
           </div>
         )}
       </section>
+
+      <ActionCard lessonId={lesson.id} />
 
       {extra && extra.sources.length > 0 && (
         <section className="stack" aria-labelledby="src-title">

@@ -8,10 +8,13 @@ Không cần máy chủ, không cần đăng nhập. Tiến độ học lưu nga
 
 ## Có gì trong app
 
-- **30 bài học, 6 chặng**: Kinh tế quanh ta · Dòng tiền cá nhân · Quản lý tiền · Đầu tư căn bản · Tâm lý và cạm bẫy · Lập kế hoạch.
-- **30 hình minh hoạ động** tự vẽ bằng SVG, mỗi bài một hình, cùng 6 ảnh tư liệu lịch sử có ghi nguồn. Ba hình cho phép tương tác (lãi suất, cung cầu, đòn bẩy). Có nút "Xem lại", và tự tắt chuyển động nếu máy bật chế độ giảm chuyển động.
-- **8 công cụ tính**: lãi kép, ngân sách 50/30/20, quỹ khẩn cấp, lạm phát, khoản vay (trả góp đều, gốc đều, lãi phẳng), mục tiêu tiết kiệm, tự do tài chính, kiểm tra sức khoẻ tài chính.
-- **Ôn tập** ngẫu nhiên, **từ điển** 50 thuật ngữ, điểm kinh nghiệm và chuỗi ngày học.
+- **41 bài học, 8 chương**: Kinh tế quanh ta · Dòng tiền cá nhân · Quản lý tiền · Đầu tư cơ bản · Tâm lý và cạm bẫy · Bắt tay đầu tư · Kế hoạch tài chính · Khởi nghiệp và kinh doanh nhỏ.
+- **8 tình huống ra quyết định**, mỗi chương một câu chuyện ba bước: chọn rồi xem hệ quả, có số liệu so sánh giữa các lựa chọn.
+- **Việc làm ngay** ở cuối mỗi bài: một việc nhỏ 5–15 phút để biến kiến thức thành hành động, đánh dấu khi đã làm.
+- **Chọn lộ trình**: ba câu hỏi lúc bắt đầu để sắp lại thứ tự chương theo hoàn cảnh (đang nợ, chưa rõ dòng tiền, muốn đầu tư hay kinh doanh).
+- **41 hình minh hoạ động** tự vẽ bằng SVG, mỗi bài một hình, cùng 6 ảnh tư liệu lịch sử có ghi nguồn. Ba hình cho phép tương tác (lãi suất, cung cầu, đòn bẩy). Có nút "Xem lại", và tự tắt chuyển động nếu máy bật chế độ giảm chuyển động.
+- **9 công cụ tính**: lãi kép, ngân sách 50/30/20, quỹ khẩn cấp, lạm phát, khoản vay (trả góp đều, gốc đều, lãi phẳng), mục tiêu tiết kiệm, tự do tài chính, kiểm tra sức khoẻ tài chính, điểm hoà vốn.
+- **Ôn tập** có nhớ câu sai: câu trả lời sai được hỏi lại sau 1, 3 rồi 7 ngày. **Từ điển** 62 thuật ngữ, điểm thưởng và chuỗi ngày học.
 - **Trang nguồn tham khảo**: sách, nghiên cứu gốc, văn bản và số liệu chính thức. Mỗi bài cũng ghi nguồn ở cuối bài.
 - Giao diện thiết kế cho điện thoại: thanh điều hướng ở đáy, vùng chạm lớn, tránh tai thỏ và thanh cử chỉ, có rung nhẹ khi trả lời
   câu hỏi, giao diện sáng và tối. Trên máy tính, app hiện thành một cột ở giữa màn hình.
@@ -57,7 +60,9 @@ Phần giao diện là một app web thông thường nên chạy thử được
 ```
 src/
   data/
-    modules/      Nội dung 30 bài học (m1 … m6)
+    modules/      Nội dung 41 bài học (m1 … m8)
+    scenarios.ts  Tình huống ra quyết định
+    actions.ts    Việc làm ngay của từng bài
     extras.ts     Hình minh hoạ và nguồn của từng bài
     sources.ts    Danh mục sách, nghiên cứu, số liệu
     photos.ts     Ảnh tư liệu kèm tác giả và giấy phép (tuỳ chọn)

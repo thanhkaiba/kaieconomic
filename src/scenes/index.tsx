@@ -4,6 +4,7 @@ import type { SceneId } from '../data/extras'
 import { BeNuoc, ChuKy, CungCau, LaiSuat, SucMua, TaiSan, TaiSanRong, ThuNhap, TraoDoi, TyGia } from './a'
 import { BaKenh, CaiO, CauTuyet, ChiaLo, CoPhan, DinhKy, GiayNo, GioTrung, GopQuy, LaiPhang, RoQuy, RuiRo, TraTruoc } from './b'
 import { BacThang, CamXuc, CayTien, DonBay, LenNui, LoiSong, Ponzi } from './c'
+import { DatLenh, DuongBang, HaiCua, HoaVonScene, LaChan, LaiGop, NenMong, NguonVon, PhiAnMon, ThuNho, TuDong } from './d'
 import './scenes.css'
 
 const registry: Record<SceneId, ComponentType> = {
@@ -37,6 +38,17 @@ const registry: Record<SceneId, ComponentType> = {
   'len-nui': LenNui,
   'cay-tien': CayTien,
   'bac-thang': BacThang,
+  'nen-mong': NenMong,
+  'hai-cua': HaiCua,
+  'dat-lenh': DatLenh,
+  'phi-an-mon': PhiAnMon,
+  'tu-dong': TuDong,
+  'thu-nho': ThuNho,
+  'lai-gop': LaiGop,
+  'hoa-von': HoaVonScene,
+  'duong-bang': DuongBang,
+  'nguon-von': NguonVon,
+  'la-chan': LaChan,
 }
 
 /** Các hình tự điều khiển bằng nút bấm, không cần nút "Xem lại". */

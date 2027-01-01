@@ -179,3 +179,31 @@ export function monthsToTarget(
 export function fireNumber(monthlyExpense: number, withdrawalRatePct: number): number {
   return withdrawalRatePct > 0 ? (monthlyExpense * 12) / (withdrawalRatePct / 100) : Infinity
 }
+
+export interface BreakEven {
+  /** Lãi gộp mỗi đơn vị: giá bán trừ chi phí biến đổi */
+  margin: number
+  marginPct: number
+  /** Số đơn vị cần bán mỗi kỳ để hoà vốn (Infinity nếu mỗi đơn vị không để lại đồng nào) */
+  units: number
+  /** Doanh thu tại điểm hoà vốn */
+  revenue: number
+  /** Lãi (dương) hoặc lỗ (âm) mỗi kỳ ở mức bán dự kiến */
+  profit: number
+  /** Doanh số dự kiến có thể giảm bao nhiêu phần trăm trước khi lỗ */
+  safetyPct: number
+}
+
+/** Điểm hoà vốn cho một kỳ (thường là một tháng): chi phí cố định chia cho lãi gộp mỗi đơn vị. */
+export function breakEven(price: number, variableCost: number, fixedCost: number, expectedUnits: number): BreakEven {
+  const margin = price - variableCost
+  const units = margin > 0 ? fixedCost / margin : Infinity
+  return {
+    margin,
+    marginPct: price > 0 ? (margin / price) * 100 : 0,
+    units,
+    revenue: units * price,
+    profit: expectedUnits * margin - fixedCost,
+    safetyPct: expectedUnits > 0 && Number.isFinite(units) ? ((expectedUnits - units) / expectedUnits) * 100 : 0,
+  }
+}

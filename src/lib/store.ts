@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { addDays, nextMissed, type Missed } from './review'
 
 // Tiến độ học được lưu ngay trên máy người dùng (localStorage), không gửi đi đâu cả.
 
@@ -11,8 +12,23 @@ export interface LessonResult {
 
 export type Theme = 'light' | 'dark' | 'auto'
 
+/** Câu trả lời cho ba câu hỏi chọn lộ trình lúc mới dùng app. */
+export interface Profile {
+  money: 'short' | 'unclear' | 'saving'
+  debt: boolean
+  goal: 'spend' | 'invest' | 'business' | 'economy'
+}
+
+export type { Missed }
+
 export interface AppState {
   completed: Record<string, LessonResult>
+  /** Việc thực hành đã làm: id bài học → ngày đánh dấu */
+  actions: Record<string, string>
+  /** Tình huống đã chơi: id → kết quả tốt nhất */
+  scenarios: Record<string, LessonResult>
+  missed: Record<string, Missed>
+  profile: Profile | null
   xp: number
   streak: number
   lastActive: string | null
@@ -21,24 +37,47 @@ export interface AppState {
 
 const KEY = 'kaieconomic:v1'
 
-const initial: AppState = { completed: {}, xp: 0, streak: 0, lastActive: null, theme: 'auto' }
+const initial: AppState = { completed: {}, actions: {}, scenarios: {}, missed: {}, profile: null, xp: 0, streak: 0, lastActive: null, theme: 'auto' }
 
 /** Chỉ nhận dữ liệu đúng dạng; phần hỏng hoặc thiếu thì dùng giá trị mặc định. */
 function sanitize(raw: unknown): AppState {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return initial
   const r = raw as Record<string, unknown>
   const count = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : 0)
-  const completed: Record<string, LessonResult> = {}
-  if (r.completed && typeof r.completed === 'object' && !Array.isArray(r.completed)) {
-    for (const [id, v] of Object.entries(r.completed as Record<string, unknown>)) {
-      if (!v || typeof v !== 'object') continue
-      const x = v as Record<string, unknown>
+  const entries = (v: unknown): [string, Record<string, unknown>][] =>
+    v && typeof v === 'object' && !Array.isArray(v)
+      ? (Object.entries(v as Record<string, unknown>).filter(([, x]) => x && typeof x === 'object') as [string, Record<string, unknown>][])
+      : []
+  const results = (v: unknown) => {
+    const out: Record<string, LessonResult> = {}
+    for (const [id, x] of entries(v)) {
       if (typeof x.score !== 'number' || typeof x.total !== 'number') continue
-      completed[id] = { score: count(x.score), total: count(x.total), date: typeof x.date === 'string' ? x.date : '' }
+      out[id] = { score: count(x.score), total: count(x.total), date: typeof x.date === 'string' ? x.date : '' }
     }
+    return out
   }
+  const actions: Record<string, string> = {}
+  if (r.actions && typeof r.actions === 'object' && !Array.isArray(r.actions)) {
+    for (const [id, v] of Object.entries(r.actions as Record<string, unknown>)) if (typeof v === 'string') actions[id] = v
+  }
+  const missed: Record<string, Missed> = {}
+  for (const [key, x] of entries(r.missed)) {
+    if (typeof x.due === 'string') missed[key] = { box: count(x.box), due: x.due }
+  }
+  const p = r.profile as Record<string, unknown> | null | undefined
+  const profile: Profile | null =
+    p &&
+    typeof p === 'object' &&
+    ['short', 'unclear', 'saving'].includes(p.money as string) &&
+    ['spend', 'invest', 'business', 'economy'].includes(p.goal as string)
+      ? { money: p.money as Profile['money'], debt: p.debt === true, goal: p.goal as Profile['goal'] }
+      : null
   return {
-    completed,
+    completed: results(r.completed),
+    actions,
+    scenarios: results(r.scenarios),
+    missed,
+    profile,
     xp: count(r.xp),
     streak: count(r.streak),
     lastActive: typeof r.lastActive === 'string' ? r.lastActive : null,
@@ -143,6 +182,52 @@ export function addReviewXp(correct: number) {
     streak: nextStreak(s.streak, s.lastActive, now),
     lastActive: now,
   }))
+}
+
+/** Đánh dấu (hoặc bỏ đánh dấu) việc thực hành của một bài. Lần đầu đánh dấu được cộng điểm. */
+export const XP_PER_ACTION = 15
+export function toggleAction(lessonId: string) {
+  const now = today()
+  update((s) => {
+    const actions = { ...s.actions }
+    if (actions[lessonId]) {
+      delete actions[lessonId]
+      return { ...s, actions, xp: Math.max(0, s.xp - XP_PER_ACTION) }
+    }
+    actions[lessonId] = now
+    return { ...s, actions, xp: s.xp + XP_PER_ACTION, streak: nextStreak(s.streak, s.lastActive, now), lastActive: now }
+  })
+}
+
+/** Ghi nhận kết quả một tình huống. Chỉ cộng thêm điểm khi tốt hơn lần trước. */
+export const XP_PER_SCENARIO_POINT = 10
+export function completeScenario(id: string, score: number, total: number) {
+  const now = today()
+  update((s) => {
+    const prev = s.scenarios[id]
+    const best = prev && prev.score >= score ? prev : { score, total, date: now }
+    return {
+      ...s,
+      scenarios: { ...s.scenarios, [id]: best },
+      xp: s.xp + Math.max(0, score - (prev?.score ?? 0)) * XP_PER_SCENARIO_POINT,
+      streak: nextStreak(s.streak, s.lastActive, now),
+      lastActive: now,
+    }
+  })
+}
+
+export { addDays, nextMissed }
+
+export function recordAnswer(key: string, correct: boolean) {
+  const now = today()
+  update((s) => {
+    const missed = nextMissed(s.missed, key, correct, now)
+    return missed === s.missed ? s : { ...s, missed }
+  })
+}
+
+export function setProfile(profile: Profile | null) {
+  update((s) => ({ ...s, profile }))
 }
 
 export function setTheme(theme: Theme) {

@@ -1,6 +1,6 @@
 import type { Term } from './types'
 
-export const glossary: Term[] = [
+const terms: Term[] = [
   { term: 'Bán giải chấp', def: 'Công ty chứng khoán buộc bán cổ phiếu của bạn để thu hồi khoản vay ký quỹ khi giá giảm quá ngưỡng an toàn.' },
   { term: 'Bảo hiểm tiền gửi', def: 'Cơ chế bảo đảm hoàn trả tiền gửi cho cá nhân (đến một hạn mức nhất định) nếu ngân hàng mất khả năng chi trả.' },
   { term: 'Bình quân giá (DCA)', def: 'Đầu tư một số tiền cố định theo định kỳ, bất kể giá cao hay thấp, để có giá mua trung bình hợp lý.' },
@@ -51,4 +51,19 @@ export const glossary: Term[] = [
   { term: 'Tỷ lệ tiết kiệm', def: 'Phần trăm thu nhập bạn giữ lại để tiết kiệm và đầu tư.' },
   { term: 'Vay ký quỹ (margin)', def: 'Vay tiền của công ty chứng khoán để mua cổ phiếu, dùng chính cổ phiếu làm tài sản bảo đảm.' },
   { term: 'VN-Index', def: 'Chỉ số thể hiện biến động giá chung của các cổ phiếu niêm yết trên sàn HOSE.' },
+  { term: 'Chi phí biến đổi', def: 'Chi phí chỉ phát sinh khi bán thêm một đơn vị: nguyên liệu, bao bì, phí sàn, hoa hồng.' },
+  { term: 'Chi phí cố định', def: 'Chi phí phải trả dù bán được nhiều hay ít: mặt bằng, lương, điện nước cơ bản, khấu hao.' },
+  { term: 'Chi phí chìm', def: 'Tiền hoặc công sức đã bỏ ra và không lấy lại được. Không nên là lý do để bỏ thêm.' },
+  { term: 'Công ty TNHH', def: 'Công ty trách nhiệm hữu hạn: chủ sở hữu chịu trách nhiệm về nợ của công ty trong phạm vi số vốn đã cam kết góp.' },
+  { term: 'Điểm hoà vốn', def: 'Mức bán hàng mà tại đó doanh thu vừa đủ bù mọi chi phí. Bằng chi phí cố định chia cho lãi gộp mỗi đơn vị.' },
+  { term: 'Đường băng (runway)', def: 'Số tháng doanh nghiệp còn trụ được với lượng tiền mặt hiện có, nếu mức thâm hụt hằng tháng không đổi.' },
+  { term: 'eKYC', def: 'Xác minh danh tính trực tuyến bằng giấy tờ và khuôn mặt, dùng khi mở tài khoản ngân hàng hay chứng khoán qua điện thoại.' },
+  { term: 'Hộ kinh doanh', def: 'Hình thức kinh doanh do cá nhân hoặc hộ gia đình đăng ký, thủ tục đơn giản; chủ hộ chịu trách nhiệm bằng toàn bộ tài sản của mình.' },
+  { term: 'Lãi gộp', def: 'Giá bán trừ chi phí biến đổi. Phần mỗi đơn vị bán ra đóng góp để trả chi phí cố định và tạo lợi nhuận.' },
+  { term: 'NAV của quỹ', def: 'Giá trị tài sản ròng của quỹ chia cho số chứng chỉ quỹ đang lưu hành. Lệnh mua bán quỹ mở khớp theo giá này.' },
+  { term: 'Phí quản lý quỹ', def: 'Khoản phí hằng năm quỹ trả cho công ty quản lý, trừ thẳng vào tài sản của quỹ nên đã nằm trong NAV.' },
+  { term: 'Vốn điều lệ', def: 'Tổng số vốn các chủ sở hữu cam kết góp vào công ty, ghi trong điều lệ.' },
 ]
+
+/** Xếp theo bảng chữ cái tiếng Việt. */
+export const glossary: Term[] = [...terms].sort((a, b) => a.term.localeCompare(b.term, 'vi'))

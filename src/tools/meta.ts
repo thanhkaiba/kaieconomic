@@ -1,4 +1,4 @@
-import { Calculator, Flag, HeartPulse, Landmark, PieChart, Sprout, Target, TrendingDown, Umbrella, type LucideIcon } from 'lucide-react'
+import { Calculator, Flag, Scale, HeartPulse, Landmark, PieChart, Sprout, Target, TrendingDown, Umbrella, type LucideIcon } from 'lucide-react'
 import type { ToolId } from '../data/types'
 
 export interface ToolMeta {
@@ -16,6 +16,7 @@ export const tools: ToolMeta[] = [
   { id: 'lai-kep', title: 'Lãi kép', desc: 'Góp đều mỗi tháng, sau N năm thành bao nhiêu.', icon: Sprout },
   { id: 'lam-phat', title: 'Lạm phát và sức mua', desc: 'Tiền của bạn còn mua được bao nhiêu sau vài năm.', icon: TrendingDown },
   { id: 'muc-tieu', title: 'Mục tiêu tiết kiệm', desc: 'Muốn có X sau N năm thì mỗi tháng cần góp bao nhiêu.', icon: Target },
+  { id: 'hoa-von', title: 'Điểm hoà vốn', desc: 'Bán bao nhiêu thì hết lỗ, và bao lâu thu hồi vốn.', icon: Scale },
   { id: 'tu-do-tai-chinh', title: 'Tự do tài chính', desc: 'Con số cần có và bao lâu nữa bạn chạm tới.', icon: Flag },
 ]
 

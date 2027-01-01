@@ -1311,3 +1311,175 @@ details.data-table[open] summary {
     scroll-behavior: auto !important;
   }
 }
+
+/* ============ Việc làm ngay, tình huống, chọn lộ trình ============ */
+.chip.warn {
+  background: var(--tint-warn);
+  border-color: transparent;
+  color: var(--warn);
+}
+.text-link.inline {
+  display: inline;
+  min-height: 0;
+  padding: 14px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.action-card {
+  border-left: 4px solid var(--gold);
+}
+.action-card.done {
+  border-left-color: var(--good);
+}
+.action-card .eyebrow {
+  color: var(--gold-deep);
+}
+.action-card.done .eyebrow {
+  color: var(--good);
+}
+.scenario-row .lesson-num {
+  border-radius: 9px;
+}
+.quiz-dots span.mid {
+  background: var(--gold);
+}
+.grade-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.quiz-option .grade-tag {
+  display: flex;
+}
+.grade-tag.good {
+  color: var(--good);
+}
+.grade-tag.ok {
+  color: var(--warn);
+}
+.grade-tag.bad {
+  color: var(--bad);
+}
+.choice.picked {
+  border-width: 2px;
+}
+.choice.picked.good {
+  border-color: var(--good);
+  background: var(--tint-good);
+}
+.choice.picked.ok {
+  border-color: var(--warn);
+  background: var(--tint-warn);
+}
+.choice.picked.bad {
+  border-color: var(--bad);
+  background: var(--tint-bad);
+}
+.choice.picked .letter {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+.pick-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pick-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.55;
+  font-size: 0.95rem;
+}
+.cmp {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+.cmp-row {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+.cmp-letter {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.cmp-row.picked .cmp-letter {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+.cmp-row.picked .cmp-value {
+  font-weight: 700;
+}
+.cmp-track {
+  height: 14px;
+  display: flex;
+}
+.cmp-bar {
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--s1);
+}
+.cmp-bar.neg {
+  background: var(--bad);
+}
+.cmp-value {
+  min-width: 84px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+details > summary {
+  cursor: pointer;
+}
+.path-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.path-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 6px;
+}
+.path-list li + li {
+  border-top: 1px solid var(--line);
+}
+.path-list li.first .lesson-num {
+  border-color: var(--brand);
+  color: var(--brand-ink);
+  background: var(--brand-soft);
+}
+details:not(.data-table) > summary {
+  padding: 12px 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--brand-ink);
+}
+
+.callout.mid {
+  background: var(--tint-info);
+}
+.callout.mid > svg {
+  color: var(--muted);
+}

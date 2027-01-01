@@ -7,6 +7,7 @@ export type ToolId =
   | 'muc-tieu'
   | 'tu-do-tai-chinh'
   | 'suc-khoe-tai-chinh'
+  | 'hoa-von'
 
 /** Một khối nội dung trong bài học. Trong text, **chữ** sẽ được in đậm. */
 export type Block =
@@ -38,7 +39,7 @@ export interface Lesson {
   tool?: ToolId
 }
 
-export type ModuleIcon = 'globe' | 'flow' | 'wallet' | 'chart' | 'brain' | 'flag'
+export type ModuleIcon = 'globe' | 'flow' | 'wallet' | 'chart' | 'brain' | 'flag' | 'steps' | 'rocket'
 
 export interface Module {
   id: string

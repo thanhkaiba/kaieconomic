@@ -4,9 +4,12 @@ import { m3 } from './modules/m3-quan-ly-tien'
 import { m4 } from './modules/m4-dau-tu'
 import { m5 } from './modules/m5-tam-ly'
 import { m6 } from './modules/m6-ke-hoach'
-import type { Lesson, Module } from './types'
+import { m7 } from './modules/m7-bat-tay-dau-tu'
+import { m8 } from './modules/m8-khoi-nghiep'
+import type { Lesson, Module, Question } from './types'
 
-export const modules: Module[] = [m1, m2, m3, m4, m5, m6]
+// Thứ tự học: nền tảng, rồi thực hành đầu tư, kế hoạch tổng thể, cuối cùng là kinh doanh.
+export const modules: Module[] = [m1, m2, m3, m4, m5, m7, m6, m8]
 
 export interface LessonRef {
   module: Module
@@ -27,3 +30,14 @@ export const lessonById: Record<string, LessonRef> = Object.fromEntries(
 export function lessonPath(ref: LessonRef): string {
   return `/hoc/${ref.module.id}/${ref.lesson.id}`
 }
+
+/** Khoá định danh một câu hỏi: dùng để nhớ những câu người học từng trả lời sai. */
+export const questionKeys = new Map<Question, string>()
+export const questionByKey: Record<string, { q: Question; ref: LessonRef }> = {}
+allLessons.forEach((ref) =>
+  ref.lesson.quiz.forEach((q, i) => {
+    const key = `${ref.lesson.id}#${i}`
+    questionKeys.set(q, key)
+    questionByKey[key] = { q, ref }
+  }),
+)

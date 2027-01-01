@@ -5,6 +5,7 @@ import { setSystemBars } from './lib/native'
 import { useInstall } from './lib/pwa'
 import { setTheme, useAppState } from './lib/store'
 import { LessonPage } from './pages/LessonPage'
+import { Onboarding, ScenarioPage } from './pages/more'
 import { Glossary, Home, Learn, Review, SourcesPage, ToolPage, Tools } from './pages/pages'
 import './scenes/scenes.css'
 
@@ -106,6 +107,8 @@ function Shell() {
           <Route path="/" element={<Home />} />
           <Route path="/hoc" element={<Learn />} />
           <Route path="/hoc/:moduleId/:lessonId" element={<LessonPage />} />
+          <Route path="/tinh-huong/:id" element={<ScenarioPage />} />
+          <Route path="/bat-dau" element={<Onboarding />} />
           <Route path="/cong-cu" element={<Tools />} />
           <Route path="/cong-cu/:toolId" element={<ToolPage />} />
           <Route path="/on-tap" element={<Review />} />

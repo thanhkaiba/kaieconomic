@@ -19,7 +19,19 @@ function shuffle<T>(items: T[]): T[] {
 }
 
 /** Hỏi từng câu một, chấm ngay và giải thích. Gọi onFinish(số câu đúng) khi xong. */
-export function Quiz({ questions, onFinish }: { questions: Question[]; onFinish: (score: number) => void }) {
+export function Quiz({
+  questions,
+  onFinish,
+  onAnswer,
+  flagged,
+}: {
+  questions: Question[]
+  onFinish: (score: number) => void
+  /** Gọi ngay sau mỗi câu trả lời */
+  onAnswer?: (q: Question, correct: boolean) => void
+  /** Những câu người học từng trả lời sai, được gắn nhãn để biết đang ôn lại */
+  flagged?: Set<Question>
+}) {
   const items: Shuffled[] = useMemo(
     () => questions.map((q) => ({ q, order: shuffle(q.options.map((_, i) => i)) })),
     [questions],
@@ -56,6 +68,7 @@ export function Quiz({ questions, onFinish }: { questions: Question[]; onFinish:
     buzz(original === q.answer ? 15 : [30, 60, 30])
     if (original === q.answer) setScore((s) => s + 1)
     setMarks((m) => [...m, original === q.answer])
+    onAnswer?.(q, original === q.answer)
   }
 
   const next = () => {
@@ -79,6 +92,7 @@ export function Quiz({ questions, onFinish }: { questions: Question[]; onFinish:
           ))}
         </div>
       </div>
+      {flagged?.has(q) && <span className="chip warn" style={{ alignSelf: 'flex-start' }}>Câu bạn từng trả lời sai</span>}
       <h3 ref={heading} tabIndex={-1} style={{ fontSize: '1.1rem', lineHeight: 1.45, outline: 'none' }}>{q.q}</h3>
       <div className="stack" style={{ gap: 10 }}>
         {order.map((original, i) => {

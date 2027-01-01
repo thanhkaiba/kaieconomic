@@ -7,6 +7,8 @@ export type SceneId =
   | 'cau-tuyet' | 'rui-ro' | 'giay-no' | 'co-phan' | 'ro-quy' | 'ba-kenh' | 'gio-trung' | 'dinh-ky'
   | 'cam-xuc' | 'ponzi' | 'don-bay' | 'loi-song'
   | 'len-nui' | 'cay-tien' | 'bac-thang'
+  | 'nen-mong' | 'hai-cua' | 'dat-lenh' | 'phi-an-mon' | 'tu-dong'
+  | 'thu-nho' | 'lai-gop' | 'hoa-von' | 'duong-bang' | 'nguon-von' | 'la-chan'
 
 export interface LessonExtra {
   scene: SceneId
@@ -166,5 +168,60 @@ export const extras: Record<string, LessonExtra> = {
     scene: 'bac-thang',
     caption: 'Bảy bậc thang. Mỗi bậc là chỗ đứng vững cho bậc kế tiếp.',
     sources: ['ramsey', 'housel', 'bogle'],
+  },
+  'san-sang-dau-tu': {
+    scene: 'nen-mong',
+    caption: 'Đầu tư là tầng hai. Bốn cây cột của tầng một phải đứng vững trước đã.',
+    sources: ['ramsey', 'housel'],
+  },
+  'mo-tai-khoan': {
+    scene: 'hai-cua',
+    caption: 'Hai cánh cửa dẫn tới hai loại sản phẩm. Cửa nào cũng phải có tên trong danh sách cấp phép.',
+    sources: ['ssc', 'luat-ck'],
+  },
+  'mua-lan-dau': {
+    scene: 'dat-lenh',
+    caption: 'Bạn đặt số tiền, quỹ chốt giá cuối ngày giao dịch rồi mới tính ra số chứng chỉ quỹ. Ví dụ với 2 triệu đồng và NAV 25.000 đồng.',
+    sources: ['bogle', 'tt98'],
+  },
+  'phi-va-thue': {
+    scene: 'phi-an-mon',
+    caption: 'Có sẵn 100 triệu, góp 3 triệu mỗi tháng trong 25 năm. Chênh 1% phí mỗi năm thành khoảng 700 triệu. Phép tính minh hoạ.',
+    sources: ['bogle', 'malkiel', 'tt111'],
+  },
+  'tu-dong-hoa': {
+    scene: 'tu-dong',
+    caption: 'Tiền tự chảy từ lương sang đầu tư mỗi tháng. Mỗi năm một lần, tỷ lệ được kéo về mức đã chọn.',
+    sources: ['thaler', 'graham', 'bogle'],
+  },
+  'thu-truoc-khi-mo': {
+    scene: 'thu-nho',
+    caption: 'Cùng một câu hỏi "có ai mua không?", một bên trả 15 triệu để biết, bên kia trả 300 triệu.',
+    sources: ['ries', 'fitzpatrick'],
+  },
+  'lai-gop-moi-don-vi': {
+    scene: 'lai-gop',
+    caption: 'Cùng một ly 30.000 đồng. Thêm phí ứng dụng giao hàng, phần để lại cho quán co hẳn lại. Mức phí 25% chỉ là ví dụ.',
+    sources: ['berman', 'gerber'],
+  },
+  'diem-hoa-von': {
+    scene: 'hoa-von',
+    caption: 'Chi phí cố định 45 triệu mỗi tháng, mỗi ly để lại 19.000 đồng. Hai đường gặp nhau ở khoảng 79 ly mỗi ngày.',
+    sources: ['berman'],
+  },
+  'dong-tien-kinh-doanh': {
+    scene: 'duong-bang',
+    caption: 'Đơn hàng có lãi 40 triệu, nhưng tiền phải chi ngay còn tiền thu về sau 60 ngày. Khoảng trống ở giữa là thứ giết doanh nghiệp.',
+    sources: ['berman'],
+  },
+  'von-va-gioi-han': {
+    scene: 'nguon-von',
+    caption: 'Bốn nguồn vốn, mỗi nguồn một cái giá. Và một vạch dừng được kẻ sẵn từ trước khi bắt đầu.',
+    sources: ['kahneman', 'ries', 'gerber'],
+  },
+  'phap-ly-va-thue': {
+    scene: 'la-chan',
+    caption: 'Khi việc kinh doanh nợ nần: hộ kinh doanh không có vách ngăn với tài sản gia đình, công ty TNHH có vách ngăn ở mức vốn điều lệ.',
+    sources: ['luat-dn', 'thue-hkd', 'luat-tndn'],
   },
 }

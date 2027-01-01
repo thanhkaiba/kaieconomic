@@ -12,10 +12,13 @@ import {
   Download,
   Flag,
   Flame,
+  Footprints,
   Globe,
+  Rocket,
   RotateCcw,
   Search,
   Share,
+  Signpost,
   Star,
   TrendingUp,
   Wallet,
@@ -25,16 +28,21 @@ import {
 import { Quiz } from '../components/Quiz'
 import { PhotoCredit, SourceItem } from '../components/Sources'
 import { ProgressBar, ProgressRing } from '../components/ui'
-import { allLessons, lessonPath, modules } from '../data'
+import { allLessons, lessonPath, modules, questionByKey, questionKeys } from '../data'
+import { actions } from '../data/actions'
+import { scenarioByModule, scenarios } from '../data/scenarios'
 import { glossary } from '../data/glossary'
 import { allPhotos } from '../data/photos'
 import { sources } from '../data/sources'
-import type { Module, ModuleIcon, Question, ToolId } from '../data/types'
+import type { ModuleIcon, Question, ToolId } from '../data/types'
 import { dismissInstall, promptInstall, useInstall } from '../lib/pwa'
-import { addReviewXp, liveStreak, resetProgress, useAppState } from '../lib/store'
+import { addReviewXp, liveStreak, recordAnswer, resetProgress, today } from '../lib/store'
 import { LaiKep, LamPhat, MucTieu, TuDoTaiChinh } from '../tools/a'
 import { KhoanVay, NganSach, QuyKhanCap, SucKhoe } from '../tools/b'
+import { HoaVon } from '../tools/c'
 import { toolById, tools } from '../tools/meta'
+import { ActionCard } from './more'
+import { useProgress } from './progress'
 
 const moduleIcons: Record<ModuleIcon, LucideIcon> = {
   globe: Globe,
@@ -43,15 +51,10 @@ const moduleIcons: Record<ModuleIcon, LucideIcon> = {
   chart: TrendingUp,
   brain: Brain,
   flag: Flag,
+  steps: Footprints,
+  rocket: Rocket,
 }
 
-function useProgress() {
-  const state = useAppState()
-  const doneCount = allLessons.filter((l) => state.completed[l.lesson.id]).length
-  const nextUp = allLessons.find((l) => !state.completed[l.lesson.id]) ?? null
-  const moduleDone = (m: Module) => m.lessons.filter((l) => state.completed[l.id]).length
-  return { state, doneCount, nextUp, moduleDone }
-}
 
 // ---------- Trang chủ ----------
 
@@ -138,9 +141,13 @@ function InstallCard() {
 }
 
 export function Home() {
-  const { state, doneCount, nextUp, moduleDone } = useProgress()
+  const { state, ordered, path, doneCount, nextUp, moduleDone, priority, nextScenario } = useProgress()
   const started = doneCount > 0
   const streak = liveStreak(state)
+  // Việc thực hành của những bài đã học mà chưa đánh dấu làm xong.
+  const pending = path.filter((l) => state.completed[l.lesson.id] && actions[l.lesson.id] && !state.actions[l.lesson.id])
+  const actionsDone = Object.keys(state.actions).filter((id) => actions[id]).length
+  const scenariosDone = scenarios.filter((s) => state.scenarios[s.id]).length
 
   return (
     <div className="stack-lg fade-in">
@@ -153,20 +160,31 @@ export function Home() {
             </>
           ) : started ? (
             <>
-              <div className="eyebrow">Đã học xong cả 30 bài</div>
+              <div className="eyebrow">Đã học xong cả {allLessons.length} bài</div>
               <h1>Ôn lại để nhớ lâu</h1>
             </>
           ) : (
             <>
               <h1>Hiểu về tiền, bằng ngôn ngữ đời thường</h1>
               <p>
-                30 bài học ngắn có hình minh hoạ động về kinh tế, dòng tiền, quản lý tiền và đầu tư. Mỗi bài 5 phút, có câu hỏi kiểm tra và
-                công cụ để thử với con số của chính bạn.
+                {allLessons.length} bài học ngắn có hình minh hoạ động: từ dòng tiền, quản lý tiền, đầu tư tới kinh doanh nhỏ. Mỗi bài 5 phút,
+                có tình huống để tập ra quyết định và một việc nhỏ để làm ngay.
               </p>
             </>
           )}
           <div className="row wrap">
-            {nextUp ? (
+            {!started && !state.profile ? (
+              <>
+                <Link to="/bat-dau" className="btn">
+                  Chọn lộ trình cho tôi <ArrowRight size={16} aria-hidden />
+                </Link>
+                {nextUp && (
+                  <Link to={lessonPath(nextUp)} className="btn ghost">
+                    Học từ bài đầu
+                  </Link>
+                )}
+              </>
+            ) : nextUp ? (
               <Link to={lessonPath(nextUp)} className="btn">
                 {started ? 'Học tiếp' : 'Bắt đầu học'} <ArrowRight size={16} aria-hidden />
               </Link>
@@ -212,15 +230,55 @@ export function Home() {
         </div>
       </section>
 
+      {started && (
+        <section className="stack">
+          <div className="spread">
+            <h2>Từ hiểu tới làm</h2>
+            <span className="small muted">
+              {actionsDone}/{Object.keys(actions).length} việc đã làm
+            </span>
+          </div>
+          {pending.length > 0 ? (
+            <ActionCard key={pending[0].lesson.id} lessonId={pending[0].lesson.id} title={`Việc làm ngay · ${pending[0].lesson.title}`} />
+          ) : (
+            <p className="card small muted">Bạn đã làm hết việc của những bài đã học. Học thêm bài mới để nhận việc tiếp theo.</p>
+          )}
+          {pending.length > 1 && <p className="small muted">Còn {pending.length - 1} việc khác đang chờ ở các bài đã học.</p>}
+        </section>
+      )}
+
+      {nextScenario && (
+        <section className="stack">
+          <div className="spread">
+            <h2>Tập ra quyết định</h2>
+            <span className="small muted">
+              {scenariosDone}/{scenarios.length} tình huống
+            </span>
+          </div>
+          <Link to={`/tinh-huong/${nextScenario.id}`} className="card tool-card">
+            <div className="icon-badge">
+              <Signpost size={22} aria-hidden />
+            </div>
+            <div style={{ flex: 1 }}>
+              <div className="eyebrow">{nextScenario.who}</div>
+              <h3>{nextScenario.title}</h3>
+              <p className="small muted">{nextScenario.intro}</p>
+            </div>
+            <ArrowRight size={18} aria-hidden style={{ alignSelf: 'center' }} />
+          </Link>
+        </section>
+      )}
+
       <section className="stack">
         <div className="spread">
-          <h2>Lộ trình 6 chương</h2>
+          <h2>Lộ trình {modules.length} chương</h2>
           <Link to="/hoc" className="text-link">
             Xem tất cả bài học
           </Link>
         </div>
         <div className="grid-3">
-          {modules.map((m, i) => {
+          {ordered.map((m) => {
+            const i = modules.indexOf(m)
             const Icon = moduleIcons[m.icon]
             const done = moduleDone(m)
             const first = m.lessons.find((l) => !state.completed[l.id]) ?? m.lessons[0]
@@ -230,7 +288,7 @@ export function Home() {
                   <div className="icon-badge">
                     <Icon size={22} aria-hidden />
                   </div>
-                  <span className="chip">Chương {i + 1}</span>
+                  <span className={`chip ${priority.has(m.id) ? 'good' : ''}`}>{priority.has(m.id) ? 'Gợi ý cho bạn' : `Chương ${i + 1}`}</span>
                 </div>
                 <div>
                   <h3>{m.title}</h3>
@@ -285,17 +343,26 @@ export function Home() {
 // ---------- Lộ trình học ----------
 
 export function Learn() {
-  const { state, doneCount, nextUp, moduleDone } = useProgress()
+  const { state, ordered, doneCount, nextUp, moduleDone, priority } = useProgress()
   return (
     <div className="narrow stack-lg fade-in">
       <header className="stack" style={{ gap: 8 }}>
         <h1>Lộ trình học</h1>
         <p className="muted">
-          6 chương, {allLessons.length} bài. Nên học theo thứ tự, nhưng bạn có thể vào thẳng bài mình cần. Đã học {doneCount} bài.
+          {modules.length} chương, {allLessons.length} bài. Cuối mỗi chương có một tình huống để tập ra quyết định. Đã học {doneCount} bài.
+        </p>
+        <p className="small">
+          {state.profile ? 'Các chương đã được sắp theo câu trả lời của bạn. ' : 'Chưa biết bắt đầu từ đâu? '}
+          <Link to="/bat-dau" className="text-link inline">
+            {state.profile ? 'Xem hoặc đổi lộ trình' : 'Chọn lộ trình cho tôi'}
+          </Link>
         </p>
       </header>
-      {modules.map((m, mi) => {
+      {ordered.map((m) => {
+        const mi = modules.indexOf(m)
         const Icon = moduleIcons[m.icon]
+        const sc = scenarioByModule[m.id]
+        const played = sc ? state.scenarios[sc.id] : undefined
         return (
           <section key={m.id} className="card stack">
             <div className="row">
@@ -303,7 +370,10 @@ export function Learn() {
                 <Icon size={22} aria-hidden />
               </div>
               <div style={{ flex: 1 }}>
-                <div className="eyebrow">Chương {mi + 1}</div>
+                <div className="eyebrow">
+                  Chương {mi + 1}
+                  {priority.has(m.id) && ' · Gợi ý cho bạn'}
+                </div>
                 <h2>{m.title}</h2>
               </div>
               <span className={`chip ${moduleDone(m) === m.lessons.length ? 'good' : ''}`}>
@@ -331,6 +401,19 @@ export function Learn() {
                   </Link>
                 )
               })}
+              {sc && (
+                <Link to={`/tinh-huong/${sc.id}`} className="lesson-row scenario-row">
+                  <span className={`lesson-num ${played ? 'done' : ''}`}>{played ? <Check size={15} aria-label="Đã chơi" /> : <Signpost size={15} aria-hidden />}</span>
+                  <span style={{ flex: 1 }}>
+                    <span style={{ fontWeight: 500 }}>Tình huống: {sc.title}</span>
+                    <span className="small muted row" style={{ gap: 6 }}>
+                      {sc.steps.length} quyết định
+                      {played && ` · ${played.score}/${played.total} điểm`}
+                    </span>
+                  </span>
+                  <ChevronRight size={18} className="muted" aria-hidden />
+                </Link>
+              )}
             </div>
           </section>
         )
@@ -340,7 +423,7 @@ export function Learn() {
           type="button"
           className="btn ghost small"
           onClick={() => {
-            if (window.confirm('Xoá toàn bộ tiến độ học trên thiết bị này?')) resetProgress()
+            if (window.confirm('Xoá toàn bộ tiến độ học, việc đã làm và lộ trình đã chọn trên thiết bị này?')) resetProgress()
           }}
         >
           <RotateCcw size={14} aria-hidden /> Xoá tiến độ học
@@ -361,6 +444,7 @@ const toolViews: Record<ToolId, () => React.JSX.Element> = {
   'muc-tieu': MucTieu,
   'tu-do-tai-chinh': TuDoTaiChinh,
   'suc-khoe-tai-chinh': SucKhoe,
+  'hoa-von': HoaVon,
 }
 
 export function Tools() {
@@ -436,14 +520,23 @@ export function Review() {
   const learned = allLessons.filter((l) => state.completed[l.lesson.id])
   const fromLearned = learned.length >= 3
 
-  const questions = useMemo(() => {
-    const pool: Question[] = (fromLearned ? learned : allLessons).flatMap((l) => l.lesson.quiz)
-    const picked: Question[] = []
+  const missedCount = Object.keys(state.missed).filter((k) => questionByKey[k]).length
+
+  const { questions, due } = useMemo(() => {
+    // Câu từng sai và đã tới hạn được hỏi trước, cũ nhất lên đầu; phần còn lại bốc ngẫu nhiên.
+    const now = today()
+    const due = Object.entries(state.missed)
+      .filter(([key, m]) => m.due <= now && questionByKey[key])
+      .sort((a, b) => a[1].due.localeCompare(b[1].due))
+      .slice(0, REVIEW_SIZE)
+      .map(([key]) => questionByKey[key].q)
+    const pool: Question[] = (fromLearned ? learned : allLessons).flatMap((l) => l.lesson.quiz).filter((q) => !due.includes(q))
+    const picked: Question[] = [...due]
     const copy = [...pool]
     while (picked.length < REVIEW_SIZE && copy.length > 0) {
       picked.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0])
     }
-    return picked
+    return { questions: picked, due: new Set(due) }
     // Chỉ bốc lại câu hỏi khi bắt đầu lượt mới.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [round])
@@ -459,8 +552,14 @@ export function Review() {
       <header className="stack" style={{ gap: 8 }}>
         <h1>Ôn tập</h1>
         <p className="muted">
-          {REVIEW_SIZE} câu hỏi ngẫu nhiên {fromLearned ? 'từ những bài bạn đã học' : 'từ toàn bộ lộ trình'}. Nhớ lại kiến thức theo kiểu
-          tự kiểm tra giúp nhớ lâu hơn đọc lại.
+          {REVIEW_SIZE} câu hỏi {fromLearned ? 'từ những bài bạn đã học' : 'từ toàn bộ lộ trình'}. Tự kiểm tra giúp nhớ lâu hơn đọc lại.
+        </p>
+        <p className="small muted" role="status">
+          {due.size > 0
+            ? `Lượt này có ${due.size} câu bạn từng trả lời sai. Trả lời đúng thì câu đó quay lại sau 3 ngày, rồi 7 ngày, rồi được coi là đã nhớ.`
+            : missedCount > 0
+              ? `${missedCount} câu bạn từng trả lời sai đang chờ tới ngày hỏi lại.`
+              : 'Câu nào trả lời sai sẽ được hỏi lại vào những ngày sau, thưa dần cho tới khi bạn nhớ.'}
         </p>
       </header>
       <section className="card stack">
@@ -468,6 +567,11 @@ export function Review() {
           <Quiz
             key={round}
             questions={questions}
+            flagged={due}
+            onAnswer={(q, correct) => {
+              const key = questionKeys.get(q)
+              if (key) recordAnswer(key, correct)
+            }}
             onFinish={(score) => {
               addReviewXp(score)
               setResult(score)
